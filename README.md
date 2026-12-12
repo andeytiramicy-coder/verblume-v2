@@ -50,6 +50,7 @@ verblume-v2/
 │   ├── requirements.txt
 │   ├── seed.py
 │   ├── services.py
+│   ├── smoke_test.py
 │   └── social_routes.py
 ├── frontend/
 │   ├── node_modules/
