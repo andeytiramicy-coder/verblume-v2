@@ -41,6 +41,9 @@ verblume-v2/
 ```text
 verblume-v2/
 ├── backend/
+│   ├── media/
+│   │   ├── covers/
+│   │   └── videos/
 │   ├── database.py
 │   ├── main.py
 │   ├── models.py
