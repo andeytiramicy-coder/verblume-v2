@@ -9,9 +9,10 @@ from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database import Base, AsyncSessionLocal, engine, get_db
+from media_ai_routes import router as media_ai_router
 from models import User, Book, Chapter, Message
 from seed import run_seed
-from services import hash_password, verify_password, create_access_token, parse_book_bytes, ask_gigachat
+from services import hash_password, verify_password, create_access_token, parse_book_bytes
 from social_routes import router as social_router
 
 
@@ -30,6 +31,7 @@ app = FastAPI(title="Verblume API v2", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.mount("/media", StaticFiles(directory="media"), name="media")
 app.include_router(social_router)
+app.include_router(media_ai_router)
 
 
 class RegisterReq(BaseModel):
@@ -50,6 +52,8 @@ class BookCreateReq(BaseModel):
     genre: str
     description: str = ""
     teaser: str = ""
+    cover_url: str = ""
+    video_url: str = ""
     color: str = "#e67700"
     chapter_title: str = "Глава 1"
     chapter_html: str = ""
@@ -60,22 +64,12 @@ class ChapterCreateReq(BaseModel):
     content_html: str
 
 
-class AIReq(BaseModel):
-    prompt: str
-    context: str = ""
-
-
 @app.post("/api/auth/register")
 async def register(req: RegisterReq, db: AsyncSession = Depends(get_db)):
     exists = await db.execute(select(User).where((User.email == req.email.lower()) | (User.username == req.username)))
     if exists.scalar_one_or_none():
         raise HTTPException(status_code=400, detail="Пользователь с таким Email или ником уже существует")
-    user = User(
-        username=req.username.strip(),
-        email=req.email.strip().lower(),
-        hashed_password=hash_password(req.password),
-        role=req.role,
-    )
+    user = User(username=req.username.strip(), email=req.email.strip().lower(), hashed_password=hash_password(req.password), role=req.role)
     db.add(user)
     await db.commit()
     token = create_access_token({"sub": user.username, "role": user.role})
@@ -101,15 +95,7 @@ async def list_books(db: AsyncSession = Depends(get_db)):
 @app.post("/api/books")
 async def create_book(req: BookCreateReq, db: AsyncSession = Depends(get_db)):
     plain_len = len(re.sub(r"<[^>]+>", "", req.chapter_html).strip())
-    book = Book(
-        title=req.title,
-        author=req.author,
-        genre=req.genre,
-        description=req.description,
-        teaser=req.teaser,
-        color=req.color,
-        chars_count=plain_len,
-    )
+    book = Book(title=req.title, author=req.author, genre=req.genre, description=req.description, teaser=req.teaser, cover_url=req.cover_url, video_url=req.video_url, color=req.color, chars_count=plain_len)
     db.add(book)
     await db.flush()
     if plain_len > 0:
@@ -147,12 +133,6 @@ async def import_book_file(file: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
     return {"title": title, "chapters": chapters, "total_chars": sum(c["chars_count"] for c in chapters)}
-
-
-@app.post("/api/ai/assist")
-async def ai_assist(req: AIReq):
-    reply = await ask_gigachat(req.prompt, req.context)
-    return {"reply": reply}
 
 
 class RoomManager:
