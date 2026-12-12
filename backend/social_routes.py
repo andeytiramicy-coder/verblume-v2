@@ -1,12 +1,16 @@
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database import get_db
-from models import Book, Post, BookComment, CommentReaction
+from models import User, Book, Post, BookComment, CommentReaction, Subscription
 
 router = APIRouter(prefix="/api", tags=["social"])
+
+class SubscribeReq(BaseModel):
+    subscriber_name: str
+    author_name: str
 
 class PostCreateReq(BaseModel):
     user_name: str
@@ -87,3 +91,70 @@ async def react_comment(comment_id: int, req: ReactionReq, db: AsyncSession = De
         db.add(CommentReaction(comment_id=comment_id, user_name=req.user_name, emoji=req.emoji))
     await db.commit()
     return {"status": "ok"}
+
+@router.post("/posts/{post_id}/like")
+async def like_post(post_id: int, db: AsyncSession = Depends(get_db)):
+    post = await db.get(Post, post_id)
+    if not post:
+        raise HTTPException(status_code=404, detail="Пост не найден")
+    post.likes_count = (post.likes_count or 0) + 1
+    await db.commit()
+    return {"likes_count": post.likes_count}
+
+@router.post("/subscribe")
+async def toggle_subscribe(req: SubscribeReq, db: AsyncSession = Depends(get_db)):
+    if req.subscriber_name == req.author_name:
+        raise HTTPException(status_code=400, detail="Нельзя подписаться на себя")
+    q = await db.execute(
+        select(Subscription).where(
+            Subscription.subscriber_name == req.subscriber_name,
+            Subscription.author_name == req.author_name,
+        )
+    )
+    sub = q.scalar_one_or_none()
+    if sub:
+        await db.delete(sub)
+        subscribed = False
+    else:
+        db.add(Subscription(subscriber_name=req.subscriber_name, author_name=req.author_name))
+        subscribed = True
+    await db.commit()
+    total = await db.scalar(select(func.count(Subscription.id)).where(Subscription.author_name == req.author_name))
+    return {"subscribed": subscribed, "followers_count": total or 0}
+
+@router.get("/profile/{username}")
+async def get_profile(username: str, viewer: str = "", db: AsyncSession = Depends(get_db)):
+    u_res = await db.execute(select(User).where(User.username == username))
+    user = u_res.scalar_one_or_none()
+    books_res = await db.execute(select(Book).where(Book.author == username).order_by(Book.id.desc()))
+    books = books_res.scalars().all()
+    posts_res = await db.execute(select(Post).where(Post.user_name == username).order_by(Post.id.desc()))
+    posts = posts_res.scalars().all()
+    followers = await db.scalar(select(func.count(Subscription.id)).where(Subscription.author_name == username))
+    following = await db.scalar(select(func.count(Subscription.id)).where(Subscription.subscriber_name == username))
+    is_sub = False
+    if viewer and viewer != username:
+        chk = await db.execute(select(Subscription).where(Subscription.subscriber_name == viewer, Subscription.author_name == username))
+        is_sub = chk.scalar_one_or_none() is not None
+    return {
+        "username": username,
+        "role": user.role if user else "Автор",
+        "bio": getattr(user, "bio", "") or "Автор и читатель платформы Verblume v2",
+        "followers_count": followers or 0,
+        "following_count": following or 0,
+        "is_subscribed": is_sub,
+        "total_likes": sum((b.likes_count or 0) for b in books),
+        "books": books,
+        "posts": posts,
+    }
+
+@router.get("/authors/ranking")
+async def authors_ranking(db: AsyncSession = Depends(get_db)):
+    res = await db.execute(select(Book))
+    stats: dict[str, dict] = {}
+    for b in res.scalars().all():
+        item = stats.setdefault(b.author, {"author": b.author, "books_count": 0, "likes": 0, "chars": 0})
+        item["books_count"] += 1
+        item["likes"] += b.likes_count or 0
+        item["chars"] += b.chars_count or 0
+    return sorted(stats.values(), key=lambda x: (x["likes"], x["chars"]), reverse=True)[:10]
