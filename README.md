@@ -7527,7 +7527,8 @@ verblume-v2/
 │   │   ├── App.tsx
 │   │   ├── index.css
 │   │   ├── main.tsx
-│   │   └── types.ts
+│   │   ├── types.ts
+│   │   └── useVerblume.ts
 │   ├── index.html
 │   ├── nginx.conf
 │   ├── package-lock.json
