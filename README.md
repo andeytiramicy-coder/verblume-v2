@@ -7516,6 +7516,7 @@ verblume-v2/
 │   │   │   ├── react.svg
 │   │   │   └── vite.svg
 │   │   ├── components/
+│   │   │   ├── AuthModal.tsx
 │   │   │   ├── AuthorStudio.tsx
 │   │   │   ├── ClubChat.tsx
 │   │   │   ├── ShortsLive.tsx
