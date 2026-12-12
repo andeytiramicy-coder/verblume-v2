@@ -17,7 +17,9 @@ async def main() -> None:
             assert r.status_code == 200, f"{url} -> {r.status_code}"
         p = await client.get("/api/profile/Алексей Ветров")
         assert p.status_code == 200
-    print("✅ Все разделы Verblume v2 (Лента, Витрина, Рейтинг, Профиль) проверены успешно!")
+        ch = await client.get("/api/books/1/chapters")
+        assert ch.status_code == 200
+    print("✅ Smoke-тест пройден: все эндпоинты (health, books, chapters, posts, ranking, profile) возвращают 200 OK!")
 
 if __name__ == "__main__":
     asyncio.run(main())
