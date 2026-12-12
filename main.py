@@ -36,7 +36,7 @@ def main() -> None:
     try:
         print("🚀 Запуск Backend (FastAPI на http://localhost:8000)...", flush=True)
         backend_proc = subprocess.Popen(
-            [py_exe, "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"],
+            [py_exe, "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"],
             cwd=str(BACKEND_DIR),
             env=env,
         )
