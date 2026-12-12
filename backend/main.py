@@ -8,9 +8,11 @@ from pydantic import BaseModel
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from database import Base, engine, get_db
+from database import Base, AsyncSessionLocal, engine, get_db
 from models import User, Book, Chapter, Message
+from seed import run_seed
 from services import hash_password, verify_password, create_access_token, parse_book_bytes, ask_gigachat
+from social_routes import router as social_router
 
 
 @asynccontextmanager
@@ -19,12 +21,15 @@ async def lifespan(app: FastAPI):
     os.makedirs("media/videos", exist_ok=True)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    async with AsyncSessionLocal() as session:
+        await run_seed(session)
     yield
 
 
 app = FastAPI(title="Verblume API v2", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.mount("/media", StaticFiles(directory="media"), name="media")
+app.include_router(social_router)
 
 
 class RegisterReq(BaseModel):
@@ -182,6 +187,9 @@ async def ws_chat(ws: WebSocket, room_id: str, db: AsyncSession = Depends(get_db
     try:
         while True:
             data = await ws.receive_json()
+            if data.get("reaction"):
+                await manager.broadcast(room_id, {"sender": data.get("sender", "Гость"), "reaction": data["reaction"]})
+                continue
             msg = Message(room_id=room_id, sender=data.get("sender", "Гость"), text=data.get("text", ""), is_author=bool(data.get("is_author", False)))
             db.add(msg)
             await db.commit()
