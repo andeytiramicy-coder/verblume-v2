@@ -8,29 +8,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BACKEND_DIR = ROOT / "backend"
 FRONTEND_DIR = ROOT / "frontend"
+DEPS = ["fastapi", "uvicorn", "sqlalchemy", "aiosqlite", "passlib", "bcrypt", "python-jose", "httpx", "python-multipart"]
 
-
-def get_backend_python() -> str:
-    win_py = BACKEND_DIR / "venv" / "Scripts" / "python.exe"
-    if win_py.exists():
-        return str(win_py)
-    nix_py = BACKEND_DIR / "venv" / "bin" / "python"
-    if nix_py.exists():
-        return str(nix_py)
-    return sys.executable
-
-
-def ensure_aiosqlite(py_exe: str) -> None:
-    check = subprocess.run([py_exe, "-c", "import aiosqlite"], capture_output=True)
+def ensure_backend_env() -> str:
+    venv_dir = BACKEND_DIR / "venv"
+    py_exe = venv_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    if not py_exe.exists():
+        print("🐍 Создаю виртуальное окружение backend/venv...", flush=True)
+        subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
+    check = subprocess.run([str(py_exe), "-c", "import fastapi, uvicorn, sqlalchemy, aiosqlite, passlib, jose, httpx"], capture_output=True)
     if check.returncode != 0:
-        print("📦 Устанавливаю aiosqlite для локальной БД...", flush=True)
-        subprocess.run([py_exe, "-m", "pip", "install", "aiosqlite", "--quiet"], check=False)
-
+        print("📦 Устанавливаю зависимости бэкенда...", flush=True)
+        subprocess.run([str(py_exe), "-m", "pip", "install", *DEPS, "--quiet"], check=False)
+    return str(py_exe)
 
 def main() -> None:
     procs: list[tuple[str, subprocess.Popen]] = []
-    py_exe = get_backend_python()
-    ensure_aiosqlite(py_exe)
+    py_exe = ensure_backend_env()
 
     env = os.environ.copy()
     node_dir = r"C:\Program Files\nodejs"
@@ -80,7 +74,6 @@ def main() -> None:
                 except Exception:
                     pass
         print("✅ Все процессы Verblume v2 завершены.", flush=True)
-
 
 if __name__ == "__main__":
     main()
