@@ -41,6 +41,8 @@ verblume-v2/
 ```text
 verblume-v2/
 ├── backend/
+│   ├── database.py
+│   ├── models.py
 │   └── requirements.txt
 ├── frontend/
 │   ├── node_modules/
