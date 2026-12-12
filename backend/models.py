@@ -54,3 +54,39 @@ class Message(Base):
     text = Column(Text, nullable=False)
     is_author = Column(Boolean, default=False)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+class Post(Base):
+    __tablename__ = "posts"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_name = Column(String(64), nullable=False)
+    user_role = Column(String(32), default="Читатель")
+    book_id = Column(Integer, ForeignKey("books.id", ondelete="SET NULL"), nullable=True)
+    content = Column(Text, nullable=False)
+    likes_count = Column(Integer, default=0)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class BookComment(Base):
+    __tablename__ = "book_comments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    book_id = Column(Integer, ForeignKey("books.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_name = Column(String(64), nullable=False)
+    text = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class CommentReaction(Base):
+    __tablename__ = "comment_reactions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    comment_id = Column(Integer, ForeignKey("book_comments.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_name = Column(String(64), nullable=False)
+    emoji = Column(String(16), nullable=False)
+
+class Subscription(Base):
+    __tablename__ = "subscriptions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    subscriber_name = Column(String(64), nullable=False, index=True)
+    author_name = Column(String(64), nullable=False, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
