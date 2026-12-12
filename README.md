@@ -46,6 +46,7 @@ verblume-v2/
 │   │   └── videos/
 │   ├── database.py
 │   ├── main.py
+│   ├── media_ai_routes.py
 │   ├── models.py
 │   ├── requirements.txt
 │   ├── seed.py
