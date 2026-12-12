@@ -158,3 +158,9 @@ async def authors_ranking(db: AsyncSession = Depends(get_db)):
         item["likes"] += b.likes_count or 0
         item["chars"] += b.chars_count or 0
     return sorted(stats.values(), key=lambda x: (x["likes"], x["chars"]), reverse=True)[:10]
+
+@router.get("/health")
+async def social_health(db: AsyncSession = Depends(get_db)):
+    books_count = await db.scalar(select(func.count(Book.id)))
+    posts_count = await db.scalar(select(func.count(Post.id)))
+    return {"status": "ok", "books": books_count or 0, "posts": posts_count or 0}
