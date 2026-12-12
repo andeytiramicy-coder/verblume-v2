@@ -45,6 +45,7 @@ verblume-v2/
 │   ├── main.py
 │   ├── models.py
 │   ├── requirements.txt
+│   ├── seed.py
 │   └── services.py
 ├── frontend/
 │   ├── node_modules/
@@ -7513,10 +7514,16 @@ verblume-v2/
 │   │   │   ├── hero.png
 │   │   │   ├── react.svg
 │   │   │   └── vite.svg
+│   │   ├── components/
+│   │   │   ├── AuthorStudio.tsx
+│   │   │   ├── ClubChat.tsx
+│   │   │   ├── ShortsLive.tsx
+│   │   │   └── ShowcaseReader.tsx
 │   │   ├── App.css
 │   │   ├── App.tsx
 │   │   ├── index.css
-│   │   └── main.tsx
+│   │   ├── main.tsx
+│   │   └── types.ts
 │   ├── index.html
 │   ├── nginx.conf
 │   ├── package-lock.json
