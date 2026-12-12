@@ -57,16 +57,16 @@ export const ShowcaseReader: React.FC<Props> = ({
     return (
       <div className="max-w-3xl mx-auto">
         <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
-          <button onClick={onCloseReader} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">
+          <button onClick={onCloseReader} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
             ← Назад к полкам
           </button>
 
           <div className="flex items-center gap-2">
-            <div className="flex items-center bg-slate-800 rounded-xl p-1 text-xs">
+            <div className="flex items-center bg-slate-800 text-white rounded-xl p-1 text-xs">
               <button onClick={() => setFontSize((s) => Math.max(14, s - 1))} className="px-2.5 py-1 hover:text-amber-400">
                 A−
               </button>
-              <span className="px-2 text-slate-400">{fontSize}px</span>
+              <span className="px-2 text-slate-300">{fontSize}px</span>
               <button onClick={() => setFontSize((s) => Math.min(24, s + 1))} className="px-2.5 py-1 hover:text-amber-400">
                 A+
               </button>
