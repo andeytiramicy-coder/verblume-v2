@@ -122,7 +122,7 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="pt-4 border-t border-slate-800 hidden md:block">
+        <div className="pt-4 border-t border-slate-800">
           {vb.user ? (
             <div className="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
               <button onClick={() => openProfile(vb.user!.username)} className="text-left">
