@@ -7525,6 +7525,7 @@ verblume-v2/
 │   │   │   ├── BookComments.tsx
 │   │   │   ├── ClubChat.tsx
 │   │   │   ├── FeedView.tsx
+│   │   │   ├── ProfileView.tsx
 │   │   │   ├── ShortsLive.tsx
 │   │   │   └── ShowcaseReader.tsx
 │   │   ├── App.css
