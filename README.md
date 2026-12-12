@@ -7513,7 +7513,9 @@ verblume-v2/
 │   │       └── README.md
 │   ├── public/
 │   │   ├── favicon.svg
-│   │   └── icons.svg
+│   │   ├── icons.svg
+│   │   ├── manifest.json
+│   │   └── sw.js
 │   ├── src/
 │   │   ├── assets/
 │   │   │   ├── hero.png
