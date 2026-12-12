@@ -7518,6 +7518,7 @@ verblume-v2/
 │   │   ├── index.css
 │   │   └── main.tsx
 │   ├── index.html
+│   ├── nginx.conf
 │   ├── package-lock.json
 │   ├── package.json
 │   ├── README.md
