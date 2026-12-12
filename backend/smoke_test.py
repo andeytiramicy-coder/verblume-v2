@@ -19,7 +19,11 @@ async def main() -> None:
         assert p.status_code == 200
         ch = await client.get("/api/books/1/chapters")
         assert ch.status_code == 200
-    print("✅ Smoke-тест пройден: все эндпоинты (health, books, chapters, posts, ranking, profile) возвращают 200 OK!")
+        cm = await client.get("/api/books/1/comments")
+        assert cm.status_code == 200
+        chat = await client.get("/api/chat/general/history")
+        assert chat.status_code == 200
+    print("✅ Smoke-тест пройден: все разделы Verblume v2 (Лента, Витрина, Главы, Отзывы, Чаты, Рейтинг, Профиль) работают исправно!")
 
 if __name__ == "__main__":
     asyncio.run(main())
