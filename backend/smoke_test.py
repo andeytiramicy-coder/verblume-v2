@@ -17,6 +17,8 @@ async def main() -> None:
             assert r.status_code == 200, f"{url} -> {r.status_code}"
         p = await client.get("/api/profile/Алексей Ветров")
         assert p.status_code == 200
+        upd = await client.put("/api/profile/Алексей Ветров", json={"bio": "Тестовое описание"})
+        assert upd.status_code == 200
         ch = await client.get("/api/books/1/chapters")
         assert ch.status_code == 200
         cm = await client.get("/api/books/1/comments")
