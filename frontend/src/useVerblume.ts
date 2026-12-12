@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
-import { Book, Chapter, ChatMsg } from './types';
+import type { Book, Chapter, ChatMsg } from './types';
 
 export function useVerblume(tab: string, roomId: string, setTab: (t: any) => void) {
   const [books, setBooks] = useState<Book[]>([]);

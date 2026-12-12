@@ -1,5 +1,5 @@
 import React from 'react';
-import { Book, ChatMsg } from '../types';
+import type { Book, ChatMsg } from '../types';
 
 interface Props {
   books: Book[];

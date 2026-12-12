@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Volume2, Square, Heart } from 'lucide-react';
-import { Book, Chapter } from '../types';
+import type { Book, Chapter } from '../types';
 import { BookComments } from './BookComments';
 
 interface Props {
