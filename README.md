@@ -7539,5 +7539,6 @@ verblume-v2/
 │   ├── tsconfig.node.json
 │   └── vite.config.ts
 ├── docker-compose.yml
+├── main.py
 └── README.md
 ```
