@@ -42,8 +42,10 @@ verblume-v2/
 verblume-v2/
 ├── backend/
 │   ├── database.py
+│   ├── main.py
 │   ├── models.py
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── services.py
 ├── frontend/
 │   ├── node_modules/
 │   │   ├── @jridgewell/
