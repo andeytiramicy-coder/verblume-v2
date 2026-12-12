@@ -1,17 +1,81 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="dark"] {
   --vb-bg: #0d0e11;
   --vb-surface: #16181d;
+  --vb-input: #0f172a;
   --vb-border: #262932;
+  --vb-text: #f1f5f9;
+  --vb-muted: #94a3b8;
   --vb-accent: #f59e0b;
+}
+
+[data-theme="light"] {
+  --vb-bg: #f1f5f9;
+  --vb-surface: #ffffff;
+  --vb-input: #f8fafc;
+  --vb-border: #cbd5e1;
+  --vb-text: #0f172a;
+  --vb-muted: #475569;
+  --vb-accent: #d97706;
+}
+
+[data-theme="parchment"] {
+  --vb-bg: #f4eee4;
+  --vb-surface: #fcf8f0;
+  --vb-input: #f5ede0;
+  --vb-border: #d6c7b2;
+  --vb-text: #292524;
+  --vb-muted: #57534e;
+  --vb-accent: #b45309;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--vb-bg);
-  color: #f1f5f9;
+  color: var(--vb-text);
   margin: 0;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+[data-theme="light"] .bg-\[\#16181d\],
+[data-theme="parchment"] .bg-\[\#16181d\] {
+  background-color: var(--vb-surface) !important;
+  border-color: var(--vb-border) !important;
+}
+
+[data-theme="light"] .bg-slate-900,
+[data-theme="light"] .bg-slate-900\/90,
+[data-theme="light"] .bg-slate-900\/80,
+[data-theme="parchment"] .bg-slate-900,
+[data-theme="parchment"] .bg-slate-900\/90,
+[data-theme="parchment"] .bg-slate-900\/80 {
+  background-color: var(--vb-input) !important;
+  border-color: var(--vb-border) !important;
+}
+
+[data-theme="light"] .border-slate-800,
+[data-theme="light"] .border-slate-700,
+[data-theme="parchment"] .border-slate-800,
+[data-theme="parchment"] .border-slate-700 {
+  border-color: var(--vb-border) !important;
+}
+
+[data-theme="light"] .text-slate-100,
+[data-theme="light"] .text-slate-200,
+[data-theme="light"] .text-slate-300,
+[data-theme="parchment"] .text-slate-100,
+[data-theme="parchment"] .text-slate-200,
+[data-theme="parchment"] .text-slate-300 {
+  color: var(--vb-text) !important;
+}
+
+[data-theme="light"] .text-slate-400,
+[data-theme="light"] .text-slate-500,
+[data-theme="parchment"] .text-slate-400,
+[data-theme="parchment"] .text-slate-500 {
+  color: var(--vb-muted) !important;
 }
 
 article p {
@@ -28,10 +92,10 @@ article p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #64748b;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
+  background: var(--vb-accent);
 }

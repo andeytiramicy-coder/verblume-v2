@@ -35,7 +35,15 @@ export default function App() {
   const [chText, setChText] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
 
-  const changeTheme = (t: ThemeMode) => { setTheme(t); localStorage.setItem('vb_theme', t); };
+  React.useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const changeTheme = (t: ThemeMode) => {
+    setTheme(t);
+    localStorage.setItem('vb_theme', t);
+    document.documentElement.setAttribute('data-theme', t);
+  };
 
   const openProfile = (uname: string) => { setProfileTarget(uname); setTab('profile'); };
 
