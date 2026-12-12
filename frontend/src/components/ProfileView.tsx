@@ -57,9 +57,11 @@ export const ProfileView: React.FC<Props> = ({ username, viewer, allBooks, onOpe
     );
   };
 
-  const saveBio = () => {
-    localStorage.setItem(`vb_bio_${username}`, bioDraft.trim());
-    setProfile((prev) => (prev ? { ...prev, bio: bioDraft.trim() } : prev));
+  const saveBio = async () => {
+    const cleanBio = bioDraft.trim();
+    localStorage.setItem(`vb_bio_${username}`, cleanBio);
+    await axios.put(`/api/profile/${encodeURIComponent(username)}`, { bio: cleanBio }).catch(() => {});
+    setProfile((prev) => (prev ? { ...prev, bio: cleanBio } : prev));
     setEditing(false);
   };
 
