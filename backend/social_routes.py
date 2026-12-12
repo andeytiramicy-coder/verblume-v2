@@ -12,6 +12,9 @@ class SubscribeReq(BaseModel):
     subscriber_name: str
     author_name: str
 
+class ProfileUpdateReq(BaseModel):
+    bio: str
+
 class PostCreateReq(BaseModel):
     user_name: str
     user_role: str = "Читатель"
@@ -164,3 +167,12 @@ async def social_health(db: AsyncSession = Depends(get_db)):
     books_count = await db.scalar(select(func.count(Book.id)))
     posts_count = await db.scalar(select(func.count(Post.id)))
     return {"status": "ok", "books": books_count or 0, "posts": posts_count or 0}
+
+@router.put("/profile/{username}")
+async def update_profile(username: str, req: ProfileUpdateReq, db: AsyncSession = Depends(get_db)):
+    u_res = await db.execute(select(User).where(User.username == username))
+    user = u_res.scalar_one_or_none()
+    if user and hasattr(user, "bio"):
+        user.bio = req.bio.strip()
+        await db.commit()
+    return {"username": username, "bio": req.bio.strip(), "status": "ok"}
