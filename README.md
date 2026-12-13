@@ -7552,6 +7552,8 @@ verblume-v2/
 │   │   │   ├── ShowcaseReader.tsx
 │   │   │   ├── StudioEditorPane.tsx
 │   │   │   └── ThemeSettingsModal.tsx
+│   │   ├── data/
+│   │   │   └── genresCatalog.ts
 │   │   ├── App.css
 │   │   ├── App.tsx
 │   │   ├── index.css
