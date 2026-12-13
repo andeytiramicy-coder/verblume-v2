@@ -7533,6 +7533,7 @@ verblume-v2/
 │   │   │   ├── BookComments.tsx
 │   │   │   ├── BookShowcaseGrid.tsx
 │   │   │   ├── ClubChat.tsx
+│   │   │   ├── FeedBookShelves.tsx
 │   │   │   ├── FeedPostCard.tsx
 │   │   │   ├── FeedSidebar.tsx
 │   │   │   ├── FeedView.tsx
