@@ -138,6 +138,9 @@ export function applyThemeToDocument(theme: ThemePresetId, customBase: 'dark' | 
     Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     return;
   }
+  if (!/^#[0-9a-fA-F]{6}$/.test(customAccent)) {
+    customAccent = '#e67700';
+  }
 
   const isDark = customBase === 'dark';
   const bgCard = isDark ? mixHex('#14161c', customAccent, 0.08) : '#ffffff';
