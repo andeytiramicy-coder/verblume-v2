@@ -161,3 +161,39 @@ export default function App() {
     </div>
   );
 }
+
+<AuthModal
+        open={authModal}
+        isRegister={isRegister}
+        setIsRegister={setIsRegister}
+        loginInput={loginInput}
+        setLoginInput={setLoginInput}
+        emailInput={emailInput}
+        setEmailInput={setEmailInput}
+        passwordInput={passwordInput}
+        setPasswordInput={setPasswordInput}
+        onClose={() => setAuthModal(false)}
+        onSubmit={handleAuth}
+      />
+      <ThemeSettingsModal
+        open={themeOpen}
+        onClose={() => setThemeOpen(false)}
+        theme={theme}
+        customBase={customBase}
+        customAccent={customAccent}
+        onSelectTheme={setTheme}
+        onChangeCustom={(b, a) => {
+          setCustomBase(b);
+          setCustomAccent(a);
+          setTheme('custom');
+        }}
+      />
+      <BloomMascot
+        currentTab={tab}
+        books={vb.books}
+        onNavigate={(t) => setTab(t as TabId)}
+        onOpenBook={openBookAndSaveShelf}
+      />
+    </div>
+  );
+}
