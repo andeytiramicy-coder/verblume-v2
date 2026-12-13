@@ -7541,6 +7541,7 @@ verblume-v2/
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ReaderTocBar.tsx
 │   │   │   ├── SettingsGeneralPane.tsx
+│   │   │   ├── SettingsView.tsx
 │   │   │   ├── ShortsLive.tsx
 │   │   │   ├── ShowcaseReader.tsx
 │   │   │   ├── StudioEditorPane.tsx
