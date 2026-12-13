@@ -7543,6 +7543,7 @@ verblume-v2/
 │   │   │   ├── ProfileBadges.tsx
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ReaderTocBar.tsx
+│   │   │   ├── RightDrawerSidebar.tsx
 │   │   │   ├── SettingsGeneralPane.tsx
 │   │   │   ├── SettingsProfileTab.tsx
 │   │   │   ├── SettingsView.tsx
