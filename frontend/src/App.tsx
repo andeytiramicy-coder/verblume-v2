@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useVerblume } from './useVerblume';
-import { AppSidebar, TabId } from './components/AppSidebar';
+import { AppSidebar, type TabId } from './components/AppSidebar';
 import { FeedView } from './components/FeedView';
 import { ShowcaseReader } from './components/ShowcaseReader';
 import { ShortsLive } from './components/ShortsLive';
@@ -11,7 +11,7 @@ import { ProfileView } from './components/ProfileView';
 import { AuthModal } from './components/AuthModal';
 import { BloomMascot } from './components/BloomMascot';
 import { ThemeSettingsModal } from './components/ThemeSettingsModal';
-import { ThemePresetId, applyThemeToDocument } from './themeEngine';
+import { type ThemePresetId, applyThemeToDocument } from './themeEngine';
 
 export default function App() {
   const savedCustom = (() => { try { return JSON.parse(localStorage.getItem('vb_custom_theme') || 'null'); } catch { return null; } })();
