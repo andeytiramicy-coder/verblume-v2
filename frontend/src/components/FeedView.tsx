@@ -80,12 +80,14 @@ export const FeedView: React.FC<Props> = ({ books, currentUser, onOpenBook, onOp
     <div className="flex gap-5 items-start">
       <div className="flex-1 min-w-0 space-y-6">
         {flying.map((f) => <span key={f.id} className="fixed text-2xl pointer-events-none z-50 animate-bounce" style={{ left: f.x - 12, top: f.y - 36 }}>{f.emoji}</span>)}
-        <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
+        <div data-tour="feed-filters" className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
           <Search className="w-4 h-4" style={{ color: 'var(--accent)' }} />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Поиск книг по названию, жанру, автору или цитатам..." className="flex-1 bg-transparent text-sm focus:outline-none" />
         </div>
 
-        <FeedBookShelves books={books} searchQuery={query} onOpenBook={onOpenBook} />
+        <div data-tour="feed-shelves">
+          <FeedBookShelves books={books} searchQuery={query} onOpenBook={onOpenBook} />
+        </div>
 
         <div className="space-y-4 pt-2">
           <form onSubmit={handlePublish} className="rounded-2xl border p-4 space-y-3" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
