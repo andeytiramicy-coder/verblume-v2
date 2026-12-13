@@ -7526,6 +7526,7 @@ verblume-v2/
 │   │   ├── components/
 │   │   │   ├── AuthModal.tsx
 │   │   │   ├── AuthorStudio.tsx
+│   │   │   ├── BloomCatSvg.tsx
 │   │   │   ├── BloomMascot.tsx
 │   │   │   ├── BookComments.tsx
 │   │   │   ├── ClubChat.tsx
