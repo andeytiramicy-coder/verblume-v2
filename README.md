@@ -7532,6 +7532,7 @@ verblume-v2/
 │   │   │   ├── BloomPanels.tsx
 │   │   │   ├── BookComments.tsx
 │   │   │   ├── ClubChat.tsx
+│   │   │   ├── FeedPostCard.tsx
 │   │   │   ├── FeedSidebar.tsx
 │   │   │   ├── FeedView.tsx
 │   │   │   ├── LiveStreamPanel.tsx
