@@ -63,7 +63,7 @@ export const AuthorStudio: React.FC<Props> = ({
 
   return (
     <form onSubmit={onPublish} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="rounded-2xl border p-5 space-y-3" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
+      <div data-tour="studio-meta" className="rounded-2xl border p-5 space-y-3" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold">Студия автора</h2>
           <button type="button" onClick={() => { localStorage.setItem('vb_studio_draft', chText); setNote('Черновик сохранён!'); }} className="flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-bold" style={{ borderColor: 'var(--border-color)' }}><Save className="w-3 h-3" /> Черновик</button>
@@ -88,7 +88,9 @@ export const AuthorStudio: React.FC<Props> = ({
         <StudioCoverBox coverUrl={coverUrl} setCoverUrl={setCoverUrl} coverColor={coverColor} setCoverColor={setCoverColor} genCoverLoading={genCoverLoading} onGenerateCover={handleGenerateCover} onImport={onImport} note={note} />
         <button type="submit" className="w-full py-2.5 rounded-xl font-bold text-xs" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>Опубликовать произведение</button>
       </div>
-      <StudioEditorPane title={title} desc={desc} genre={genre} chTitle={chTitle} setChTitle={setChTitle} chText={chText} setChText={setChText} aiLoading={aiLoading} onAiAssist={onAiAssist} onNote={setNote} />
+      <div data-tour="studio-editor" className="lg:col-span-2">
+        <StudioEditorPane title={title} desc={desc} genre={genre} chTitle={chTitle} setChTitle={setChTitle} chText={chText} setChText={setChText} aiLoading={aiLoading} onAiAssist={onAiAssist} onNote={setNote} />
+      </div>
     </form>
   );
 };
