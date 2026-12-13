@@ -7538,6 +7538,7 @@ verblume-v2/
 │   │   │   ├── FeedView.tsx
 │   │   │   ├── LibraryHubView.tsx
 │   │   │   ├── LiveStreamPanel.tsx
+│   │   │   ├── MoreManageBooks.tsx
 │   │   │   ├── ProfileBadges.tsx
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ReaderTocBar.tsx
