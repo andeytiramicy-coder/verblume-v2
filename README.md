@@ -7537,6 +7537,7 @@ verblume-v2/
 │   │   │   ├── FeedSidebar.tsx
 │   │   │   ├── FeedView.tsx
 │   │   │   ├── LiveStreamPanel.tsx
+│   │   │   ├── ProfileBadges.tsx
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ReaderTocBar.tsx
 │   │   │   ├── ShortsLive.tsx
