@@ -1,116 +1,173 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Send, X } from 'lucide-react';
+import { Send, X, HelpCircle, Fish, Heart, Sparkles, Compass } from 'lucide-react';
 
-export const BloomMascot: React.FC = () => {
+interface BloomState {
+  fish: number;
+  xp: number;
+  hunger: number;
+  mood: number;
+  hat: string;
+}
+
+interface Props {
+  currentTab?: string;
+  books?: any[];
+  onNavigate?: (tab: string) => void;
+  onOpenBook?: (book: any) => void;
+}
+
+const HATS = [
+  { id: 'none', name: 'Без шапочки', minLvl: 1 },
+  { id: 'glasses', name: 'Очки читателя', minLvl: 1 },
+  { id: 'beret', name: 'Берет писателя', minLvl: 2 },
+  { id: 'wizard', name: 'Шляпа мага', minLvl: 3 },
+  { id: 'crown', name: 'Корона книголюба', minLvl: 4 },
+];
+
+const TOUR_STEPS: { title: string; text: string; goTab?: string }[] = [
+  { title: '1. Главная лента и обсуждения', text: 'Здесь публикуются посты читателей, отзывы о книгах и анонсы глав.' },
+  { title: '2. Витрина и читалка', text: 'Перейдите во вкладку «Витрина книг», чтобы открыть оглавление и настроить шрифт.', goTab: 'books' },
+  { title: '3. Шортсы и LIVE-эфиры', text: 'Вертикальные тизеры книг и вечерние читки с живым чатом и смайликами.', goTab: 'shorts' },
+  { title: '4. Студия автора и ИИ', text: 'Пишите главы голосом, импортируйте .fb2/.docx и собирайте сцены с ИИ.', goTab: 'studio' },
+];
+
+export const BloomMascot: React.FC<Props> = ({ currentTab = 'feed', books = [], onNavigate, onOpenBook }) => {
   const [open, setOpen] = useState(false);
   const [bubble, setBubble] = useState(true);
+  const [subTab, setSubTab] = useState<'chat' | 'care' | 'hats'>('chat');
+  const [state, setState] = useState<BloomState>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('vb_bloom_state') || 'null') || { fish: 3, xp: 0, hunger: 80, mood: 85, hat: 'none' };
+    } catch {
+      return { fish: 3, xp: 0, hunger: 80, mood: 85, hat: 'none' };
+    }
+  });
+  const [laser, setLaser] = useState(false);
+  const [laserPos, setLaserPos] = useState({ x: -100, y: -100 });
+  const [tourIdx, setTourIdx] = useState<number | null>(null);
   const [msgs, setMsgs] = useState<{ from: 'bot' | 'user'; text: string }[]>([
-    { from: 'bot', text: 'Мяу! Я Блум — твой ИИ-гид по Verblume v2. Посоветовать книгу или помочь с сюжетом?' },
+    { from: 'bot', text: 'Мяу! Я Блум — твой ИИ-гид и питомец в Verblume v2. Посоветовать книгу или провести гид по сайту?' },
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const saveState = (next: BloomState) => {
+    setState(next);
+    localStorage.setItem('vb_bloom_state', JSON.stringify(next));
+  };
+
+  useEffect(() => {
+    const sync = () => {
+      try {
+        const s = JSON.parse(localStorage.getItem('vb_bloom_state') || 'null');
+        if (s) setState(s);
+      } catch {}
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!laser) return;
+    const onMove = (e: MouseEvent) => setLaserPos({ x: e.clientX, y: e.clientY });
+    window.addEventListener('mousemove', onMove);
+    return () => window.removeEventListener('mousemove', onMove);
+  }, [laser]);
+
+  const level = Math.floor((state.xp || 0) / 30) + 1;
+
   const askBloom = async (q: string) => {
     const text = q.trim();
     if (!text) return;
+    setSubTab('chat');
     setMsgs((prev) => [...prev, { from: 'user', text }]);
     setInput('');
     setLoading(true);
     try {
-      const res = await axios.post('/api/ai/assist', {
-        prompt: `Отвечай как дружелюбный котик-помощник Блум на книжной платформе Verblume (кратко, тепло, с лёгким «мяу»): ${text}`,
-        context: '',
+      const res = await axios.post('/api/mascot_chat', {
+        question: text,
+        mode: currentTab === 'studio' ? 'studio' : 'general',
+        editor_text: localStorage.getItem('vb_studio_draft') || '',
       });
-      setMsgs((prev) => [...prev, { from: 'bot', text: res.data.reply }]);
+      setMsgs((prev) => [...prev, { from: 'bot', text: res.data.reply || 'Мяу!' }]);
     } catch {
-      setMsgs((prev) => [...prev, { from: 'bot', text: 'Мяу! Сейчас нет связи с ИИ, но я всё равно рядом!' }]);
+      setMsgs((prev) => [...prev, { from: 'bot', text: 'Мяу! Сейчас нет связи с GigaChat, но я всё равно рядом!' }]);
     } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
-      {open && (
-        <div className="w-80 bg-[#16181d] border border-amber-500 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-          <div className="bg-slate-900 px-4 py-2.5 flex justify-between items-center border-b border-slate-800">
-            <span className="font-bold text-sm text-amber-400">🐾 Блум • AI-помощник</span>
-            <button onClick={() => setOpen(false)} className="text-slate-400 hover:text-white">
-              <X className="w-4 h-4" />
-            </button>
+  const feedCat = () => {
+    if (state.fish <= 0) {
+      setMsgs((p) => [...p, { from: 'bot', text: 'Рыбки закончились! Прочитай главу любой книги, чтобы получить +1 рыбку!' }]);
+      setSubTab('chat');
+      return;
+    }
+    saveState({
+      ...state,
+      fish: state.fish - 1,
+      hunger: Math.min(100, state.hunger + 25),
+      mood: Math.min(100, state.mood + 10),
+      xp: state.xp + 10,
+    });
+  };
+
+  const petCat = () => {
+    saveState({ ...state, mood: Math.min(100, state.mood + 15), xp: state.xp + 5 });
+  };
+
+  const activeStep = tourIdx !== null ? TOUR_STEPS[tourIdx] : null;
+
+{!open && bubble && (
+          <div className="border text-xs px-3 py-2 rounded-2xl shadow-lg flex items-center gap-2 max-w-[240px]" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--accent)', color: 'var(--text-main)' }}>
+            <span onClick={() => { setBubble(false); setOpen(true); }} className="cursor-pointer">
+              Мяу! Нажми на меня для ИИ-помощи или гида по сайту
+            </span>
+            <button onClick={() => setBubble(false)} className="opacity-60 hover:opacity-100">✕</button>
           </div>
-          <div className="p-3 h-56 overflow-y-auto space-y-2 text-xs">
-            {msgs.map((m, i) => (
-              <div
-                key={i}
-                className={`px-3 py-2 rounded-xl max-w-[85%] ${
-                  m.from === 'user' ? 'ml-auto bg-amber-600 text-white' : 'bg-slate-800 text-slate-200'
-                }`}
-              >
-                {m.text}
-              </div>
-            ))}
-            {loading && <div className="text-slate-400 italic">Мур-р... думаю...</div>}
-          </div>
-          <div className="px-3 pb-2 flex gap-1.5 flex-wrap">
-            {['Посоветуй книгу', 'Идея для сюжета'].map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => askBloom(p)}
-                className="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300"
-              >
-                {p}
-              </button>
-            ))}
-          </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              askBloom(input);
-            }}
-            className="p-2 border-t border-slate-800 flex gap-1.5"
+        )}
+
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setTourIdx(0)}
+            title="Интерактивный гид"
+            className="absolute -top-1 -left-1 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border border-white shadow z-10"
+            style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
           >
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Спроси Блума..."
-              className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs"
-            />
-            <button type="submit" className="p-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white">
-              <Send className="w-3.5 h-3.5" />
-            </button>
-          </form>
-        </div>
-      )}
+            <HelpCircle className="w-3.5 h-3.5" />
+          </button>
 
-      {!open && bubble && (
-        <div className="bg-[#16181d] border border-amber-500/70 text-xs text-slate-200 px-3 py-2 rounded-2xl shadow-lg flex items-center gap-2 max-w-[230px]">
-          <span onClick={() => { setBubble(false); setOpen(true); }} className="cursor-pointer">
-            Мяу! Нажми на меня, если нужна помощь с книгой или текстом 🐾
-          </span>
-          <button onClick={() => setBubble(false)} className="text-slate-500 hover:text-white">✕</button>
+          <button
+            onClick={() => { setBubble(false); setOpen(!open); }}
+            title="Помощник Блум"
+            className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-orange-700 p-1.5 shadow-xl hover:scale-105 transition flex items-center justify-center border-2 border-amber-300"
+          >
+            <svg viewBox="0 0 100 100" className="w-full h-full">
+              <polygon points="22,42 15,12 42,28" fill="#fb923c" />
+              <polygon points="78,42 85,12 58,28" fill="#fb923c" />
+              <circle cx="50" cy="54" r="32" fill="#f97316" />
+              <circle cx="38" cy="50" r="7" fill="#fff" />
+              <circle cx="38" cy="50" r="4" fill="#10b981" />
+              <circle cx="62" cy="50" r="7" fill="#fff" />
+              <circle cx="62" cy="50" r="4" fill="#10b981" />
+              <polygon points="46,59 54,59 50,63" fill="#fda4af" />
+              <path d="M43 66 Q50 71 50 64 Q50 71 57 66" fill="none" stroke="#451a03" strokeWidth="2.5" strokeLinecap="round" />
+              {state.hat === 'glasses' && (
+                <g stroke="#1e293b" strokeWidth="2.5" fill="none">
+                  <circle cx="38" cy="50" r="9" />
+                  <circle cx="62" cy="50" r="9" />
+                  <line x1="47" y1="50" x2="53" y2="50" />
+                </g>
+              )}
+              {state.hat === 'beret' && <ellipse cx="54" cy="24" rx="22" ry="8" fill="#2563eb" />}
+              {state.hat === 'wizard' && <polygon points="30,27 50,2 70,27" fill="#7c3aed" />}
+              {state.hat === 'crown' && <polygon points="34,26 36,12 44,20 50,10 56,20 64,12 66,26" fill="#fbbf24" />}
+            </svg>
+          </button>
         </div>
-      )}
-
-      <button
-        onClick={() => { setBubble(false); setOpen(!open); }}
-        title="Помощник Блум"
-        className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-orange-700 p-1.5 shadow-xl hover:scale-105 transition flex items-center justify-center border-2 border-amber-300"
-      >
-        <svg viewBox="0 0 100 100" className="w-full h-full">
-          <polygon points="22,42 15,12 42,28" fill="#fb923c" />
-          <polygon points="78,42 85,12 58,28" fill="#fb923c" />
-          <circle cx="50" cy="54" r="32" fill="#f97316" />
-          <circle cx="38" cy="50" r="7" fill="#fff" />
-          <circle cx="38" cy="50" r="4" fill="#10b981" />
-          <circle cx="62" cy="50" r="7" fill="#fff" />
-          <circle cx="62" cy="50" r="4" fill="#10b981" />
-          <polygon points="46,59 54,59 50,63" fill="#fda4af" />
-          <path d="M43 66 Q50 71 50 64 Q50 71 57 66" fill="none" stroke="#451a03" strokeWidth="2.5" strokeLinecap="round" />
-        </svg>
-      </button>
-    </div>
+      </div>
+    </>
   );
 };
