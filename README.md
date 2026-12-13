@@ -7537,6 +7537,7 @@ verblume-v2/
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ShortsLive.tsx
 │   │   │   ├── ShowcaseReader.tsx
+│   │   │   ├── StudioEditorPane.tsx
 │   │   │   └── ThemeSettingsModal.tsx
 │   │   ├── App.css
 │   │   ├── App.tsx
