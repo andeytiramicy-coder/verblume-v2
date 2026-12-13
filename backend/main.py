@@ -8,9 +8,10 @@ from pydantic import BaseModel
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from community_routes import router as community_router
 from database import Base, AsyncSessionLocal, engine, get_db
 from media_ai_routes import router as media_ai_router
-from models import User, Book, Chapter, Message
+from models import User, Book, Chapter, Message, Channel
 from seed import run_seed
 from services import hash_password, verify_password, create_access_token, parse_book_bytes
 from social_routes import router as social_router
@@ -31,6 +32,7 @@ app = FastAPI(title="Verblume API v2", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.mount("/media", StaticFiles(directory="media"), name="media")
 app.include_router(social_router)
+app.include_router(community_router)
 app.include_router(media_ai_router)
 
 
