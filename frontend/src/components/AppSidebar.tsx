@@ -1,7 +1,7 @@
 import React from 'react';
-import { BookOpen, Play, MessageSquare, PenTool, User as UserIcon, LogOut, Palette, Newspaper, Bookmark } from 'lucide-react';
+import { BookOpen, Play, MessageSquare, PenTool, User as UserIcon, LogOut, Palette, Newspaper, Bookmark, Settings } from 'lucide-react';
 
-export type TabId = 'feed' | 'books' | 'shorts' | 'chat' | 'studio' | 'profile';
+export type TabId = 'feed' | 'books' | 'shorts' | 'chat' | 'studio' | 'profile' | 'settings';
 
 interface Props {
   tab: TabId;
@@ -20,6 +20,7 @@ const NAV_ITEMS: { id: TabId; label: string; icon: any }[] = [
   { id: 'chat', label: 'Мессенджер', icon: MessageSquare },
   { id: 'studio', label: 'Студия автора', icon: PenTool },
   { id: 'profile', label: 'Библиотека и профиль', icon: Bookmark },
+  { id: 'settings', label: 'Настройки', icon: Settings },
 ];
 
 export const AppSidebar: React.FC<Props> = ({

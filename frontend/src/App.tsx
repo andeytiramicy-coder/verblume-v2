@@ -11,6 +11,7 @@ import { ProfileView } from './components/ProfileView';
 import { AuthModal } from './components/AuthModal';
 import { BloomMascot } from './components/BloomMascot';
 import { ThemeSettingsModal } from './components/ThemeSettingsModal';
+import { SettingsView } from './components/SettingsView';
 import { type ThemePresetId, applyThemeToDocument } from './themeEngine';
 
 export default function App() {
