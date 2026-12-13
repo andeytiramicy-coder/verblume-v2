@@ -490,3 +490,155 @@
 [WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
 [WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
 [WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+🚀 Запуск Verblume v2 (FastAPI + React/Vite)...
+[API:8000] INFO:     Will watch for changes in these directories: ['C:\\Projects\\verblume-v2\\backend']
+[API:8000] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[API:8000] INFO:     Started reloader process [3820] using WatchFiles
+[WEB:5173] > frontend@0.0.0 dev
+[WEB:5173] > vite --host 0.0.0.0 --port 5173
+[WEB:5173] [31merror when starting dev server:
+[WEB:5173]   Plugin: [35mvite:command-lock[31m
+[WEB:5173]   Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 15824).
+[WEB:5173]   Pass --bypass-lock to bypass this check.
+[WEB:5173]       at scanCommandLocks (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:741:9)
+[WEB:5173]       at async Object.publish (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:808:4)
+[WEB:5173]       at async BasicMinimalPluginContext.configureServer (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:852:3)
+[WEB:5173]       at async applyMiddlewares (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:26114:84)
+[WEB:5173]       at async _createServer (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:26026:3)
+[WEB:5173]       at async CAC.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:965:18) {
+[WEB:5173]     plugin: 'vite:command-lock',
+[WEB:5173]     hook: 'configureServer'
+[WEB:5173]   }[39m
+⏹ Процесс завершился с кодом 1
+🛑 Verblume v2 остановлен.
+🚀 Запуск Verblume v2 (FastAPI + React/Vite)...
+[API:8000] INFO:     Will watch for changes in these directories: ['C:\\Projects\\verblume-v2\\backend']
+[API:8000] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[API:8000] INFO:     Started reloader process [19564] using WatchFiles
+[WEB:5173] > frontend@0.0.0 dev
+[WEB:5173] > vite --host 0.0.0.0 --port 5173
+[WEB:5173] [31merror when starting dev server:
+[WEB:5173]   Plugin: [35mvite:command-lock[31m
+[WEB:5173]   Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 15824).
+[WEB:5173]   Pass --bypass-lock to bypass this check.
+[WEB:5173]       at scanCommandLocks (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:741:9)
+[WEB:5173]       at async Object.publish (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:808:4)
+[WEB:5173]       at async BasicMinimalPluginContext.configureServer (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:852:3)
+[WEB:5173]       at async applyMiddlewares (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:26114:84)
+[WEB:5173]       at async _createServer (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:26026:3)
+[WEB:5173]       at async CAC.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:965:18) {
+[WEB:5173]     plugin: 'vite:command-lock',
+[WEB:5173]     hook: 'configureServer'
+[WEB:5173]   }[39m
+⏹ Процесс завершился с кодом 1
+🛑 Verblume v2 остановлен.
+🚀 Запуск Verblume v2 (FastAPI + React/Vite)...
+[API:8000] INFO:     Will watch for changes in these directories: ['C:\\Projects\\verblume-v2\\backend']
+[API:8000] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[API:8000] INFO:     Started reloader process [13304] using WatchFiles
+[WEB:5173] > frontend@0.0.0 dev
+[WEB:5173] > vite --host 0.0.0.0 --port 5173
+[WEB:5173]   [32m[1mVITE[22m v8.4.2[39m  [2mready in [0m[1m346[22m[2m[0m ms[22m
+[WEB:5173]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[WEB:5173]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.56.1:[1m5173[22m/[39m  [2mEthernet 2[22m
+[WEB:5173]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.0.15:[1m5173[22m/[39m  [2mLAN[22m
+[WEB:5173] [2m11:55:23[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Expected `}` but found `EOF`
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:88:7 ]
+[WEB:5173]     │
+[WEB:5173]  35 │ }) => {
+[WEB:5173]     │       ┬
+[WEB:5173]     │       ╰── Opened here
+[WEB:5173]     │
+[WEB:5173]  88 │   };
+[WEB:5173]     │       │
+[WEB:5173]     │       ╰─ `}` expected
+[WEB:5173] ────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173] [2m11:55:23[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:128:9 ]
+[WEB:5173]      │
+[WEB:5173]  128 │         )}
+[WEB:5173]      │         ┬
+[WEB:5173]      │         ╰──
+[WEB:5173] ─────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173] [2m11:55:23[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Expected `}` but found `EOF`
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:88:7 ]
+[WEB:5173]     │
+[WEB:5173]  35 │ }) => {
+[WEB:5173]     │       ┬
+[WEB:5173]     │       ╰── Opened here
+[WEB:5173]     │
+[WEB:5173]  88 │   };
+[WEB:5173]     │       │
+[WEB:5173]     │       ╰─ `}` expected
+[WEB:5173] ────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:55:23[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:128:9 ]
+[WEB:5173]      │
+[WEB:5173]  128 │         )}
+[WEB:5173]      │         ┬
+[WEB:5173]      │         ╰──
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:55:34[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:128:9 ]
+[WEB:5173]      │
+[WEB:5173]  128 │         )}
+[WEB:5173]      │         ┬
+[WEB:5173]      │         ╰──
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:55:34[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Expected `}` but found `EOF`
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:88:7 ]
+[WEB:5173]     │
+[WEB:5173]  35 │ }) => {
+[WEB:5173]     │       ┬
+[WEB:5173]     │       ╰── Opened here
+[WEB:5173]     │
+[WEB:5173]  88 │   };
+[WEB:5173]     │       │
+[WEB:5173]     │       ╰─ `}` expected
+[WEB:5173] ────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
