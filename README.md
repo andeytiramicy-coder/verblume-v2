@@ -7554,6 +7554,7 @@ verblume-v2/
 │   │   │   ├── StudioEditorPane.tsx
 │   │   │   └── ThemeSettingsModal.tsx
 │   │   ├── data/
+│   │   │   ├── bloomTours.ts
 │   │   │   └── genresCatalog.ts
 │   │   ├── App.css
 │   │   ├── App.tsx
