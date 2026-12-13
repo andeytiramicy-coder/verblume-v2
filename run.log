@@ -746,3 +746,14 @@
 [WEB:5173]   }[39m
 ⏹ Процесс завершился с кодом 1
 🛑 Verblume v2 остановлен.
+🚀 Запуск Verblume v2 (FastAPI + React/Vite)...
+[API:8000] INFO:     Will watch for changes in these directories: ['C:\\Projects\\verblume-v2\\backend']
+[API:8000] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[API:8000] INFO:     Started reloader process [5188] using WatchFiles
+[WEB:5173] > frontend@0.0.0 dev
+[WEB:5173] > vite --host 0.0.0.0 --port 5173
+[WEB:5173]   [32m[1mVITE[22m v8.4.2[39m  [2mready in [0m[1m200[22m[2m[0m ms[22m
+[WEB:5173]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[WEB:5173]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.56.1:[1m5173[22m/[39m  [2mEthernet 2[22m
+[WEB:5173]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.0.15:[1m5173[22m/[39m  [2mLAN[22m
+[WEB:5173] [2m12:45:19[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
