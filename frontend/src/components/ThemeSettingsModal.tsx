@@ -1,6 +1,6 @@
 import React from 'react';
 import { Palette, X } from 'lucide-react';
-import { THEME_PRESETS, ThemePresetId } from '../themeEngine';
+import { THEME_PRESETS, type ThemePresetId } from '../themeEngine';
 
 interface Props {
   open: boolean;

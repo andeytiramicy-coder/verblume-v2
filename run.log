@@ -799,3 +799,24 @@
 [WEB:5173]   }[39m
 ⏹ Процесс завершился с кодом 1
 🛑 Verblume v2 остановлен.
+🚀 Запуск Verblume v2 (FastAPI + React/Vite)...
+[API:8000] INFO:     Will watch for changes in these directories: ['C:\\Projects\\verblume-v2\\backend']
+[API:8000] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[API:8000] INFO:     Started reloader process [7224] using WatchFiles
+[WEB:5173] > frontend@0.0.0 dev
+[WEB:5173] > vite --host 0.0.0.0 --port 5173
+[WEB:5173] [31merror when starting dev server:
+[WEB:5173]   Plugin: [35mvite:command-lock[31m
+[WEB:5173]   Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 13592).
+[WEB:5173]   Pass --bypass-lock to bypass this check.
+[WEB:5173]       at scanCommandLocks (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:741:9)
+[WEB:5173]       at async Object.publish (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:808:4)
+[WEB:5173]       at async BasicMinimalPluginContext.configureServer (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:852:3)
+[WEB:5173]       at async applyMiddlewares (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:26114:84)
+[WEB:5173]       at async _createServer (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:26026:3)
+[WEB:5173]       at async CAC.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:965:18) {
+[WEB:5173]     plugin: 'vite:command-lock',
+[WEB:5173]     hook: 'configureServer'
+[WEB:5173]   }[39m
+⏹ Процесс завершился с кодом 1
+🛑 Verblume v2 остановлен.
