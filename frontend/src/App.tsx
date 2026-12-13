@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { BookOpen, Play, MessageSquare, PenTool, User as UserIcon, LogOut, Sun, Moon, ScrollText, Newspaper } from 'lucide-react';
+import { BookOpen, Play, MessageSquare, PenTool, User as UserIcon, LogOut, Palette, Newspaper, Bookmark } from 'lucide-react';
 import { useVerblume } from './useVerblume';
 import { FeedView } from './components/FeedView';
 import { ShowcaseReader } from './components/ShowcaseReader';
@@ -10,12 +10,18 @@ import { AuthorStudio } from './components/AuthorStudio';
 import { ProfileView } from './components/ProfileView';
 import { AuthModal } from './components/AuthModal';
 import { BloomMascot } from './components/BloomMascot';
+import { ThemeSettingsModal } from './components/ThemeSettingsModal';
+import { ThemePresetId, applyThemeToDocument } from './themeEngine';
 
 type TabId = 'feed' | 'books' | 'shorts' | 'chat' | 'studio' | 'profile';
-type ThemeMode = 'dark' | 'light' | 'parchment';
 
 export default function App() {
-  const [theme, setTheme] = useState<ThemeMode>((localStorage.getItem('vb_theme') as ThemeMode) || 'dark');
+  const savedCustom = JSON.parse(localStorage.getItem('vb_custom_theme') || 'null');
+  const [theme, setTheme] = useState<ThemePresetId>((localStorage.getItem('vb_theme') as ThemePresetId) || 'default');
+  const [customBase, setCustomBase] = useState<'dark' | 'light'>(savedCustom?.base || 'dark');
+  const [customAccent, setCustomAccent] = useState<string>(savedCustom?.accent || '#e67700');
+  const [themeOpen, setThemeOpen] = useState(false);
+
   const [tab, setTab] = useState<TabId>('feed');
   const [roomId, setRoomId] = useState('general');
   const vb = useVerblume(tab, roomId, setTab);
@@ -35,15 +41,9 @@ export default function App() {
   const [chText, setChText] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
 
-  React.useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  const changeTheme = (t: ThemeMode) => {
-    setTheme(t);
-    localStorage.setItem('vb_theme', t);
-    document.documentElement.setAttribute('data-theme', t);
-  };
+  useEffect(() => {
+    applyThemeToDocument(theme, customBase, customAccent);
+  }, [theme, customBase, customAccent]);
 
   const openProfile = (uname: string) => { setProfileTarget(uname); setTab('profile'); };
 
@@ -57,8 +57,10 @@ export default function App() {
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await axios.post(isRegister ? '/api/auth/register' : '/api/auth/login',
-      isRegister ? { username: loginInput, email: emailInput, password: passwordInput, role: 'author' } : { login: loginInput, password: passwordInput });
+    const res = await axios.post(
+      isRegister ? '/api/auth/register' : '/api/auth/login',
+      isRegister ? { username: loginInput, email: emailInput, password: passwordInput, role: 'author' } : { login: loginInput, password: passwordInput }
+    );
     localStorage.setItem('vb_user', JSON.stringify(res.data.user));
     vb.setUser(res.data.user);
     setProfileTarget(res.data.user.username);
@@ -96,104 +98,63 @@ export default function App() {
   };
 
   const navItems: { id: TabId; label: string; icon: any }[] = [
-    { id: 'feed', label: 'Лента', icon: Newspaper },
-    { id: 'books', label: 'Витрина', icon: BookOpen },
+    { id: 'feed', label: 'Главная лента', icon: Newspaper },
+    { id: 'books', label: 'Витрина книг', icon: BookOpen },
     { id: 'shorts', label: 'Шортсы и LIVE', icon: Play },
-    { id: 'chat', label: 'Клубы и Чаты', icon: MessageSquare },
+    { id: 'chat', label: 'Мессенджер', icon: MessageSquare },
     { id: 'studio', label: 'Студия автора', icon: PenTool },
-    { id: 'profile', label: 'Профиль', icon: UserIcon },
+    { id: 'profile', label: 'Библиотека и профиль', icon: Bookmark },
   ];
 
-  const themeCls = theme === 'light' ? 'bg-slate-100 text-slate-900' : theme === 'parchment' ? 'bg-[#f4eee4] text-stone-900' : 'bg-[#0d0e11] text-slate-100';
-
-  return (
-    <div className={`min-h-screen flex flex-col md:flex-row transition-colors ${themeCls}`}>
-      <aside className="w-full md:w-64 bg-[#16181d] border-b md:border-b-0 md:border-r border-slate-800 p-4 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen z-20">
+return (
+    <div className="min-h-screen flex flex-col md:flex-row transition-colors" style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)' }}>
+      <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r p-4 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen z-20" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
         <div className="space-y-6">
           <div className="flex items-center justify-between px-2">
-            <div className="flex items-center gap-2.5 font-extrabold text-xl text-amber-500">
-              <BookOpen className="w-6 h-6" /><span>Verblume</span>
+            <div className="flex items-center gap-2.5 font-extrabold text-xl" style={{ color: 'var(--accent)' }}>
+              <BookOpen className="w-6 h-6" /><span>Verblume v2</span>
             </div>
-            <div className="flex bg-slate-900 border border-slate-700 rounded-lg p-0.5">
-              <button onClick={() => changeTheme('dark')} className={`p-1 rounded ${theme === 'dark' ? 'bg-amber-600 text-white' : 'text-slate-400'}`}><Moon className="w-3.5 h-3.5" /></button>
-              <button onClick={() => changeTheme('light')} className={`p-1 rounded ${theme === 'light' ? 'bg-amber-600 text-white' : 'text-slate-400'}`}><Sun className="w-3.5 h-3.5" /></button>
-              <button onClick={() => changeTheme('parchment')} className={`p-1 rounded ${theme === 'parchment' ? 'bg-amber-600 text-white' : 'text-slate-400'}`}><ScrollText className="w-3.5 h-3.5" /></button>
-            </div>
+            <button onClick={() => setThemeOpen(true)} title="Темы и палитра" className="p-2 rounded-xl border transition hover:opacity-90" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)', color: 'var(--accent)' }}>
+              <Palette className="w-4 h-4" />
+            </button>
           </div>
-
           <nav className="flex md:flex-col gap-1.5 overflow-x-auto">
             {navItems.map((it) => (
-              <button key={it.id} onClick={() => { vb.setActiveBook(null); if (it.id === 'profile') setProfileTarget(vb.user?.username || 'Алексей Ветров'); setTab(it.id); }} className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition ${tab === it.id ? 'bg-amber-600 text-white shadow-lg shadow-amber-900/30' : 'text-slate-400 hover:bg-slate-800/80 hover:text-slate-200'}`}>
+              <button key={it.id} onClick={() => { vb.setActiveBook(null); if (it.id === 'profile') setProfileTarget(vb.user?.username || 'Алексей Ветров'); setTab(it.id); }} className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition" style={tab === it.id ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)' } : { color: 'var(--text-muted)' }}>
                 <it.icon className="w-4 h-4 shrink-0" /><span>{it.label}</span>
               </button>
             ))}
           </nav>
         </div>
-
-        <div className="pt-4 border-t border-slate-800">
+        <div className="pt-4 border-t" style={{ borderColor: 'var(--border-color)' }}>
           {vb.user ? (
-            <div className="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+            <div className="flex items-center justify-between border rounded-xl p-2.5" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}>
               <button onClick={() => openProfile(vb.user!.username)} className="text-left">
-                <div className="text-xs font-bold text-amber-400">{vb.user.username}</div>
-                <div className="text-[11px] text-slate-400">Личный кабинет</div>
+                <div className="text-xs font-bold" style={{ color: 'var(--accent)' }}>{vb.user.username}</div>
+                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Мой профиль</div>
               </button>
-              <button onClick={() => { localStorage.removeItem('vb_user'); vb.setUser(null); }} className="p-1.5 rounded-lg bg-slate-800 hover:bg-red-900/60 text-slate-300"><LogOut className="w-4 h-4" /></button>
+              <button onClick={() => { localStorage.removeItem('vb_user'); vb.setUser(null); }} className="p-1.5 rounded-lg hover:bg-red-900/50" style={{ backgroundColor: 'var(--bg-hover)' }}>
+                <LogOut className="w-4 h-4" />
+              </button>
             </div>
           ) : (
-            <button onClick={() => setAuthModal(true)} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-sm font-bold text-white">
+            <button onClick={() => setAuthModal(true)} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
               <UserIcon className="w-4 h-4" /> Войти / Регистрация
             </button>
           )}
         </div>
       </aside>
-
       <main className="flex-1 max-w-6xl w-full mx-auto p-6">
         {tab === 'feed' && <FeedView books={vb.books} currentUser={vb.user} onOpenBook={openBookAndSaveShelf} onOpenProfile={openProfile} />}
-        {tab === 'books' && <ShowcaseReader books={vb.books} activeBook={vb.activeBook} chapters={vb.chapters} chapterIdx={vb.chapterIdx} currentUser={vb.user?.username} onOpenReader={openBookAndSaveShelf} onCloseReader={() => vb.setActiveBook(null)} onChangeChapter={vb.setChapterIdx} onLikeBook={vb.handleLikeBook} />}
-        {tab === 'shorts' && <ShortsLive books={vb.books} messages={vb.messages} msgInput={vb.msgInput} setMsgInput={vb.setMsgInput} liveReactions={vb.liveReactions} onSendMessage={vb.sendWsMessage} onSendEmoji={vb.sendLiveEmoji} onReadBook={openBookAndSaveShelf} />}
-        {tab === 'chat' && <ClubChat books={vb.books} roomId={roomId} setRoomId={setRoomId} messages={vb.messages} msgInput={vb.msgInput} setMsgInput={vb.setMsgInput} onSendMessage={vb.sendWsMessage} />}
-        {tab === 'studio' && <AuthorStudio title={title} setTitle={setTitle} genre={genre} setGenre={setGenre} desc={desc} setDesc={setDesc} teaser={teaser} setTeaser={setTeaser} chTitle={chTitle} setChTitle={setChTitle} chText={chText} setChText={setChText} aiLoading={aiLoading} onFileImport={handleFileImport} onAiAssist={runAiAssist} onPublish={publishBook} />}
-        {tab === 'profile' && <ProfileView username={profileTarget} viewer={vb.user} allBooks={vb.books} onOpenBook={openBookAndSaveShelf} />}
+        {tab === 'books' && <ShowcaseReader books={vb.books} activeBook={vb.activeBook} chapters={vb.chapters} curChapter={vb.curChapter} setCurChapter={vb.setCurChapter} fontSize={vb.fontSize} setFontSize={vb.setFontSize} comments={vb.comments} newComment={vb.newComment} setNewComment={vb.setNewComment} onOpenBook={openBookAndSaveShelf} onBack={() => vb.setActiveBook(null)} onAddComment={vb.addComment} onReact={vb.reactComment} onOpenChat={(id) => { setRoomId(id); setTab('chat'); }} onOpenProfile={openProfile} />}
+        {tab === 'shorts' && <ShortsLive books={vb.books} username={vb.user?.username || 'Гость'} onOpenBook={openBookAndSaveShelf} onLikeBook={vb.likeBook} onOpenChat={(id) => { setRoomId(id); setTab('chat'); }} onOpenProfile={openProfile} />}
+        {tab === 'chat' && <ClubChat books={vb.books} roomId={roomId} setRoomId={setRoomId} messages={vb.messages} chatInput={vb.chatInput} setChatInput={vb.setChatInput} onSend={vb.sendChat} />}
+        {tab === 'studio' && <AuthorStudio title={title} setTitle={setTitle} genre={genre} setGenre={setGenre} desc={desc} setDesc={setDesc} teaser={teaser} setTeaser={setTeaser} chTitle={chTitle} setChTitle={setChTitle} chText={chText} setChText={setChText} aiLoading={aiLoading} onImport={handleFileImport} onAiAssist={runAiAssist} onPublish={publishBook} />}
+        {tab === 'profile' && <ProfileView targetUsername={profileTarget} currentUser={vb.user?.username || 'Алексей Ветров'} allBooks={vb.books} onOpenBook={openBookAndSaveShelf} onOpenProfile={openProfile} />}
       </main>
-
-      <BloomMascot />
-      {authModal && <AuthModal isRegister={isRegister} setIsRegister={setIsRegister} loginInput={loginInput} setLoginInput={setLoginInput} emailInput={emailInput} setEmailInput={setEmailInput} passwordInput={passwordInput} setPasswordInput={setPasswordInput} onSubmit={handleAuth} onClose={() => setAuthModal(false)} />}
-    </div>
-  );
-}
-
-<AuthModal
-        open={authModal}
-        isRegister={isRegister}
-        setIsRegister={setIsRegister}
-        loginInput={loginInput}
-        setLoginInput={setLoginInput}
-        emailInput={emailInput}
-        setEmailInput={setEmailInput}
-        passwordInput={passwordInput}
-        setPasswordInput={setPasswordInput}
-        onClose={() => setAuthModal(false)}
-        onSubmit={handleAuth}
-      />
-      <ThemeSettingsModal
-        open={themeOpen}
-        onClose={() => setThemeOpen(false)}
-        theme={theme}
-        customBase={customBase}
-        customAccent={customAccent}
-        onSelectTheme={setTheme}
-        onChangeCustom={(b, a) => {
-          setCustomBase(b);
-          setCustomAccent(a);
-          setTheme('custom');
-        }}
-      />
-      <BloomMascot
-        currentTab={tab}
-        books={vb.books}
-        onNavigate={(t) => setTab(t as TabId)}
-        onOpenBook={openBookAndSaveShelf}
-      />
+      <AuthModal open={authModal} isRegister={isRegister} setIsRegister={setIsRegister} loginInput={loginInput} setLoginInput={setLoginInput} emailInput={emailInput} setEmailInput={setEmailInput} passwordInput={passwordInput} setPasswordInput={setPasswordInput} onClose={() => setAuthModal(false)} onSubmit={handleAuth} />
+      <ThemeSettingsModal open={themeOpen} onClose={() => setThemeOpen(false)} theme={theme} customBase={customBase} customAccent={customAccent} onSelectTheme={setTheme} onChangeCustom={(b, a) => { setCustomBase(b); setCustomAccent(a); setTheme('custom'); }} />
+      <BloomMascot currentTab={tab} books={vb.books} onNavigate={(t) => setTab(t as TabId)} onOpenBook={openBookAndSaveShelf} />
     </div>
   );
 }
