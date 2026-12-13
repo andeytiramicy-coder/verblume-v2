@@ -7530,6 +7530,7 @@ verblume-v2/
 │   │   │   ├── BloomCatSvg.tsx
 │   │   │   ├── BloomMascot.tsx
 │   │   │   ├── BloomPanels.tsx
+│   │   │   ├── BloomTourOverlay.tsx
 │   │   │   ├── BookComments.tsx
 │   │   │   ├── BookShowcaseGrid.tsx
 │   │   │   ├── ClubChat.tsx
