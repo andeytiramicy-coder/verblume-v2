@@ -44,7 +44,7 @@ export const LibraryHubView: React.FC<Props> = ({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-2">
+      <div data-tour="library-tabs" className="flex flex-wrap gap-2">
         {tabs.map(([id, lbl]) => (
           <button key={id} type="button" onClick={() => setSubTab(id)} className="px-4 py-1.5 rounded-full text-xs font-bold transition border" style={subTab === id ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
             {lbl}
@@ -52,6 +52,7 @@ export const LibraryHubView: React.FC<Props> = ({
         ))}
       </div>
 
+      <div data-tour="library-content" className="space-y-5">
       {subTab === 'notif' && (
         <div className="rounded-2xl border p-6 space-y-4 min-h-[260px]" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
           <div className="flex items-center justify-between">
@@ -98,6 +99,7 @@ export const LibraryHubView: React.FC<Props> = ({
           ))}
         </div>
       )}
+      </div>
     </div>
   );
 };
