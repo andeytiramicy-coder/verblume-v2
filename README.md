@@ -7531,6 +7531,7 @@ verblume-v2/
 │   │   │   ├── ClubChat.tsx
 │   │   │   ├── FeedSidebar.tsx
 │   │   │   ├── FeedView.tsx
+│   │   │   ├── LiveStreamPanel.tsx
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ShortsLive.tsx
 │   │   │   ├── ShowcaseReader.tsx
