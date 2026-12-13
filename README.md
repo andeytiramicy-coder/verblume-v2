@@ -7571,5 +7571,6 @@ verblume-v2/
 ├── docker-compose.yml
 ├── main.py
 ├── README.md
-└── run.log
+├── run.log
+└── studio_spec.md
 ```
