@@ -7532,11 +7532,13 @@ verblume-v2/
 │   │   │   ├── FeedView.tsx
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ShortsLive.tsx
-│   │   │   └── ShowcaseReader.tsx
+│   │   │   ├── ShowcaseReader.tsx
+│   │   │   └── ThemeSettingsModal.tsx
 │   │   ├── App.css
 │   │   ├── App.tsx
 │   │   ├── index.css
 │   │   ├── main.tsx
+│   │   ├── themeEngine.ts
 │   │   ├── types.ts
 │   │   └── useVerblume.ts
 │   ├── index.html
