@@ -7540,6 +7540,7 @@ verblume-v2/
 │   │   │   ├── ProfileBadges.tsx
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ReaderTocBar.tsx
+│   │   │   ├── SettingsGeneralPane.tsx
 │   │   │   ├── ShortsLive.tsx
 │   │   │   ├── ShowcaseReader.tsx
 │   │   │   ├── StudioEditorPane.tsx
