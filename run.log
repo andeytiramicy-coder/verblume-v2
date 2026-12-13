@@ -1668,3 +1668,59 @@
 [WEB:5173] AggregateError [ECONNREFUSED]:
 [WEB:5173]     at internalConnectMultiple (node:net:1492:18)
 [WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:02[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:02[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:03[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:03[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/chat/live-stream/history[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/books[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/books[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:22[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:22[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:22[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:22[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:41[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:29:41[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/chat/live-stream/history[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
