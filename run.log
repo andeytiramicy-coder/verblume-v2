@@ -1724,3 +1724,4 @@
 [WEB:5173] AggregateError [ECONNREFUSED]:
 [WEB:5173]     at internalConnectMultiple (node:net:1492:18)
 [WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m18:32:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/AuthorStudio.tsx[22m
