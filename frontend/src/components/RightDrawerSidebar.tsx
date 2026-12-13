@@ -29,11 +29,11 @@ export const RightDrawerSidebar: React.FC<Props> = ({ books, onOpenChat }) => {
     <aside
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={'hidden xl:flex flex-col border-l shrink-0 sticky top-0 h-screen z-20 overflow-hidden transition-all duration-300 ease-out ' + (expanded ? 'w-72 p-4' : 'w-14 py-4 px-1.5 items-center')}
+      className={'hidden xl:block border-l shrink-0 sticky top-0 h-screen z-20 overflow-hidden transition-[width] duration-300 ease-in-out ' + (expanded ? 'w-72' : 'w-14')}
       style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
     >
-      {!expanded ? (
-        <div className="flex flex-col items-center gap-5 pt-2">
+      <div className="w-72 h-full relative">
+        <div className={'w-14 py-4 flex flex-col items-center gap-5 transition-opacity duration-200 ' + (expanded ? 'opacity-0 pointer-events-none absolute inset-0' : 'opacity-100')}>
           <button type="button" onClick={() => setPinned(true)} className="flex flex-col items-center gap-1 opacity-75 hover:opacity-100">
             <Users className="w-5 h-5" style={{ color: 'var(--accent)' }} />
             <span className="text-[9px]">Группы</span>
@@ -47,15 +47,14 @@ export const RightDrawerSidebar: React.FC<Props> = ({ books, onOpenChat }) => {
             <span className="text-[9px]">Сообщества</span>
           </button>
         </div>
-      ) : (
-        <div className="space-y-5 w-full overflow-y-auto">
+
+        <div className={'w-72 p-4 space-y-5 transition-opacity duration-200 ' + (expanded ? 'opacity-100' : 'opacity-0 pointer-events-none')}>
           <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: 'var(--border-color)' }}>
             <span className="text-xs font-bold flex items-center gap-1.5"><Users className="w-4 h-4" style={{ color: 'var(--accent)' }} /> Сообщества</span>
             <button type="button" onClick={() => setPinned((p) => !p)} className="p-1 rounded border" style={{ borderColor: pinned ? 'var(--accent)' : 'var(--border-color)', color: pinned ? 'var(--accent)' : 'var(--text-muted)' }}>
               <Pin className="w-3.5 h-3.5" />
             </button>
           </div>
-
           <div className="space-y-2">
             <div className="text-xs font-bold flex items-center gap-1.5"><BookOpen className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} /> Активные клубы книг</div>
             {books.slice(0, 4).map((b) => (
@@ -64,7 +63,6 @@ export const RightDrawerSidebar: React.FC<Props> = ({ books, onOpenChat }) => {
               </button>
             ))}
           </div>
-
           <div className="space-y-2.5">
             <div className="text-xs font-bold flex items-center gap-1.5"><Star className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} /> Жанровые сообщества</div>
             <button type="button" onClick={addGenreRoom} className="w-full py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
@@ -81,7 +79,7 @@ export const RightDrawerSidebar: React.FC<Props> = ({ books, onOpenChat }) => {
             )}
           </div>
         </div>
-      )}
+      </div>
     </aside>
   );
 };
