@@ -1,66 +1,62 @@
 import React from 'react';
-import { BookOpen, Play, MessageSquare, PenTool, User as UserIcon, LogOut, Palette, Newspaper, Bookmark, Settings } from 'lucide-react';
+import { BookOpen, Home, Play, MessageSquare, Library, MoreHorizontal, Settings } from 'lucide-react';
 
-export type TabId = 'feed' | 'books' | 'shorts' | 'chat' | 'studio' | 'profile' | 'settings';
+export type TabId = 'feed' | 'shorts' | 'chat' | 'library' | 'more' | 'settings' | 'books' | 'profile';
 
 interface Props {
   tab: TabId;
   user: { username: string; role: string } | null;
   onSelectTab: (t: TabId) => void;
-  onOpenTheme: () => void;
   onOpenProfile: (u: string) => void;
-  onLogout: () => void;
   onOpenAuth: () => void;
 }
 
 const NAV_ITEMS: { id: TabId; label: string; icon: any }[] = [
-  { id: 'feed', label: 'Главная лента', icon: Newspaper },
-  { id: 'books', label: 'Витрина книг', icon: BookOpen },
+  { id: 'feed', label: 'Лента', icon: Home },
   { id: 'shorts', label: 'Шортсы и LIVE', icon: Play },
   { id: 'chat', label: 'Мессенджер', icon: MessageSquare },
-  { id: 'studio', label: 'Студия автора', icon: PenTool },
-  { id: 'profile', label: 'Библиотека и профиль', icon: Bookmark },
+  { id: 'library', label: 'Библиотека', icon: Library },
+  { id: 'more', label: 'Кабинет и публикации', icon: MoreHorizontal },
   { id: 'settings', label: 'Настройки', icon: Settings },
 ];
 
 export const AppSidebar: React.FC<Props> = ({
-  tab, user, onSelectTab, onOpenTheme, onOpenProfile, onLogout, onOpenAuth,
+  tab, user, onSelectTab, onOpenProfile, onOpenAuth,
 }) => {
+  const uname = user?.username || 'Admin';
+  const avatarPhoto = localStorage.getItem('vb_photo_' + uname) || '';
+
   return (
-    <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r p-4 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen z-20" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
-      <div className="space-y-6">
-        <div className="flex items-center justify-between px-2">
-          <div className="flex items-center gap-2.5 font-extrabold text-xl" style={{ color: 'var(--accent)' }}>
-            <BookOpen className="w-6 h-6" /><span>Verblume v2</span>
+    <aside className="w-full md:w-20 border-b md:border-b-0 md:border-r py-3 px-2 flex md:flex-col items-center justify-between shrink-0 md:sticky md:top-0 md:h-screen z-20" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
+      <div className="flex md:flex-col items-center gap-4 w-full">
+        <button type="button" onClick={() => onSelectTab('feed')} title="Verblume v2" className="w-11 h-11 rounded-2xl flex items-center justify-center border shadow" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)', color: 'var(--accent)' }}>
+          <BookOpen className="w-5 h-5" />
+        </button>
+
+        <button type="button" onClick={() => (user ? onOpenProfile(user.username) : onOpenAuth())} className="flex flex-col items-center gap-1 group">
+          <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm overflow-hidden shadow" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
+            {avatarPhoto ? <img src={avatarPhoto} alt={uname} className="w-full h-full object-cover" /> : uname[0]?.toUpperCase()}
           </div>
-          <button onClick={onOpenTheme} title="Темы и палитра" className="p-2 rounded-xl border" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)', color: 'var(--accent)' }}>
-            <Palette className="w-4 h-4" />
-          </button>
-        </div>
-        <nav className="flex md:flex-col gap-1.5 overflow-x-auto">
-          {NAV_ITEMS.map((it) => (
-            <button key={it.id} onClick={() => onSelectTab(it.id)} className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition" style={tab === it.id ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)' } : { color: 'var(--text-muted)' }}>
-              <it.icon className="w-4 h-4 shrink-0" /><span>{it.label}</span>
-            </button>
-          ))}
+          <span className="text-[10px] font-semibold max-w-[64px] truncate opacity-80 group-hover:opacity-100">{user ? uname : 'Войти'}</span>
+        </button>
+
+        <nav className="flex md:flex-col items-center gap-2 overflow-x-auto w-full justify-center">
+          {NAV_ITEMS.map((it) => {
+            const active = tab === it.id || (it.id === 'library' && tab === 'books');
+            return (
+              <button
+                key={it.id}
+                type="button"
+                onClick={() => onSelectTab(it.id)}
+                title={it.label}
+                className="w-11 h-11 rounded-xl flex items-center justify-center transition shrink-0"
+                style={active ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)' } : { color: 'var(--text-muted)' }}
+              >
+                <it.icon className="w-5 h-5" />
+              </button>
+            );
+          })}
         </nav>
-      </div>
-      <div className="pt-4 border-t" style={{ borderColor: 'var(--border-color)' }}>
-        {user ? (
-          <div className="flex items-center justify-between border rounded-xl p-2.5" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}>
-            <button onClick={() => onOpenProfile(user.username)} className="text-left">
-              <div className="text-xs font-bold" style={{ color: 'var(--accent)' }}>{user.username}</div>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Мой профиль</div>
-            </button>
-            <button onClick={onLogout} className="p-1.5 rounded-lg hover:bg-red-900/50" style={{ backgroundColor: 'var(--bg-hover)' }}>
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-        ) : (
-          <button onClick={onOpenAuth} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
-            <UserIcon className="w-4 h-4" /> Войти / Регистрация
-          </button>
-        )}
       </div>
     </aside>
   );
