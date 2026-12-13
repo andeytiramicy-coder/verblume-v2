@@ -228,3 +228,265 @@
 [WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
 [WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
 [WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:35:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[WEB:5173] [2m11:35:09[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Expected `}` but found `EOF`
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:120:70 ]
+[WEB:5173]      │
+[WEB:5173]   35 │ export const BloomMascot: React.FC<Props> = ({ currentTab = 'feed', books = [], onNavigate, onOpenBook }) => {
+[WEB:5173]      │                                                                                                              ┬
+[WEB:5173]      │                                                                                                              ╰── Opened here
+[WEB:5173]      │
+[WEB:5173]  120 │   const activeStep = tourIdx !== null ? TOUR_STEPS[tourIdx] : null;
+[WEB:5173]      │                                                                      │
+[WEB:5173]      │                                                                      ╰─ `}` expected
+[WEB:5173] ─────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173] [2m11:35:09[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[WEB:5173]      ╭─[ src/components/FeedView.tsx:172:19 ]
+[WEB:5173]      │
+[WEB:5173]  172 │                 ))}
+[WEB:5173]      │                   │
+[WEB:5173]      │                   ╰─
+[WEB:5173] ─────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/FeedView.tsx[39m
+[WEB:5173] [2m11:35:09[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:96:14 ]
+[WEB:5173]     │
+[WEB:5173]  96 │             </div>
+[WEB:5173]     │              ┬
+[WEB:5173]     │              ╰──
+[WEB:5173] ────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173] [2m11:35:09[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[WEB:5173]      ╭─[ src/components/FeedView.tsx:172:19 ]
+[WEB:5173]      │
+[WEB:5173]  172 │                 ))}
+[WEB:5173]      │                   │
+[WEB:5173]      │                   ╰─
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/FeedView.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:35:09[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:96:14 ]
+[WEB:5173]     │
+[WEB:5173]  96 │             </div>
+[WEB:5173]     │              ┬
+[WEB:5173]     │              ╰──
+[WEB:5173] ────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:35:09[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Expected `}` but found `EOF`
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:120:70 ]
+[WEB:5173]      │
+[WEB:5173]   35 │ export const BloomMascot: React.FC<Props> = ({ currentTab = 'feed', books = [], onNavigate, onOpenBook }) => {
+[WEB:5173]      │                                                                                                              ┬
+[WEB:5173]      │                                                                                                              ╰── Opened here
+[WEB:5173]      │
+[WEB:5173]  120 │   const activeStep = tourIdx !== null ? TOUR_STEPS[tourIdx] : null;
+[WEB:5173]      │                                                                      │
+[WEB:5173]      │                                                                      ╰─ `}` expected
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:35:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[WEB:5173] [2m11:35:40[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[WEB:5173]      ╭─[ src/components/FeedView.tsx:172:19 ]
+[WEB:5173]      │
+[WEB:5173]  172 │                 ))}
+[WEB:5173]      │                   │
+[WEB:5173]      │                   ╰─
+[WEB:5173] ─────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/FeedView.tsx[39m
+[WEB:5173] [2m11:35:40[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:128:9 ]
+[WEB:5173]      │
+[WEB:5173]  128 │         )}
+[WEB:5173]      │         ┬
+[WEB:5173]      │         ╰──
+[WEB:5173] ─────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173] [2m11:35:40[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:96:14 ]
+[WEB:5173]     │
+[WEB:5173]  96 │             </div>
+[WEB:5173]     │              ┬
+[WEB:5173]     │              ╰──
+[WEB:5173] ────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173] [2m11:35:40[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[WEB:5173]      ╭─[ src/components/FeedView.tsx:172:19 ]
+[WEB:5173]      │
+[WEB:5173]  172 │                 ))}
+[WEB:5173]      │                   │
+[WEB:5173]      │                   ╰─
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/FeedView.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:35:40[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:96:14 ]
+[WEB:5173]     │
+[WEB:5173]  96 │             </div>
+[WEB:5173]     │              ┬
+[WEB:5173]     │              ╰──
+[WEB:5173] ────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:35:40[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:128:9 ]
+[WEB:5173]      │
+[WEB:5173]  128 │         )}
+[WEB:5173]      │         ┬
+[WEB:5173]      │         ╰──
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:36:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[WEB:5173] [2m11:36:25[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[WEB:5173]      ╭─[ src/components/FeedView.tsx:172:19 ]
+[WEB:5173]      │
+[WEB:5173]  172 │                 ))}
+[WEB:5173]      │                   │
+[WEB:5173]      │                   ╰─
+[WEB:5173] ─────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/FeedView.tsx[39m
+[WEB:5173] [2m11:36:25[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Expected `}` but found `EOF`
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:88:7 ]
+[WEB:5173]     │
+[WEB:5173]  35 │ }) => {
+[WEB:5173]     │       ┬
+[WEB:5173]     │       ╰── Opened here
+[WEB:5173]     │
+[WEB:5173]  88 │   };
+[WEB:5173]     │       │
+[WEB:5173]     │       ╰─ `}` expected
+[WEB:5173] ────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173] [2m11:36:25[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:128:9 ]
+[WEB:5173]      │
+[WEB:5173]  128 │         )}
+[WEB:5173]      │         ┬
+[WEB:5173]      │         ╰──
+[WEB:5173] ─────╯
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173] [2m11:36:25[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[WEB:5173]      ╭─[ src/components/FeedView.tsx:172:19 ]
+[WEB:5173]      │
+[WEB:5173]  172 │                 ))}
+[WEB:5173]      │                   │
+[WEB:5173]      │                   ╰─
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/FeedView.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:36:25[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Expected `}` but found `EOF`
+[WEB:5173]     ╭─[ src/components/ShortsLive.tsx:88:7 ]
+[WEB:5173]     │
+[WEB:5173]  35 │ }) => {
+[WEB:5173]     │       ┬
+[WEB:5173]     │       ╰── Opened here
+[WEB:5173]     │
+[WEB:5173]  88 │   };
+[WEB:5173]     │       │
+[WEB:5173]     │       ╰─ `}` expected
+[WEB:5173] ────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/ShortsLive.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m11:36:25[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]      ╭─[ src/components/BloomMascot.tsx:128:9 ]
+[WEB:5173]      │
+[WEB:5173]  128 │         )}
+[WEB:5173]      │         ┬
+[WEB:5173]      │         ╰──
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/BloomMascot.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)

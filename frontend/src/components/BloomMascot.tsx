@@ -119,8 +119,7 @@ export const BloomMascot: React.FC<Props> = ({ currentTab = 'feed', books = [], 
 
   const activeStep = tourIdx !== null ? TOUR_STEPS[tourIdx] : null;
 
-{!open && bubble && (
-          <div className="border text-xs px-3 py-2 rounded-2xl shadow-lg flex items-center gap-2 max-w-[240px]" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--accent)', color: 'var(--text-main)' }}>
+<div className="border text-xs px-3 py-2 rounded-2xl shadow-lg flex items-center gap-2 max-w-[240px]" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--accent)', color: 'var(--text-main)' }}>
             <span onClick={() => { setBubble(false); setOpen(true); }} className="cursor-pointer">
               Мяу! Нажми на меня для ИИ-помощи или гида по сайту
             </span>

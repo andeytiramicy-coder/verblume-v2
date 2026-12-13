@@ -86,29 +86,3 @@ export const ShortsLive: React.FC<Props> = ({
     spawnEmoji('❤️');
     setLiveInput('');
   };
-
-{liveMsgs.map((m, i) => (
-                <div key={i} className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
-                  <strong style={{ color: 'var(--accent)' }}>{m.sender}: </strong>
-                  <span>{m.text}</span>
-                </div>
-              ))}
-            </div>
-            <form onSubmit={sendLiveMsg} className="p-2.5 border-t flex gap-2" style={{ borderColor: 'var(--border-color)' }}>
-              <input
-                value={liveInput}
-                onChange={(e) => setLiveInput(e.target.value)}
-                placeholder="Написать в эфир..."
-                className="flex-1 border rounded-xl px-3 py-2 text-xs"
-                style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}
-              />
-              <button type="submit" className="px-3.5 py-2 rounded-xl" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
-                <Send className="w-4 h-4" />
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
