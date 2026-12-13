@@ -1,17 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Heart, BookOpen, Send, MessageCircle, Search } from 'lucide-react';
+import { Send, Search } from 'lucide-react';
 import type { Book } from '../types';
-import { FeedSidebar, AuthorRank } from './FeedSidebar';
-
-interface PostItem {
-  id: number;
-  user_name: string;
-  user_role: string;
-  book_id?: number | null;
-  content: string;
-  likes_count: number;
-}
+import { FeedSidebar, type AuthorRank } from './FeedSidebar';
+import { FeedPostCard, type PostItem } from './FeedPostCard';
 
 interface Props {
   books: Book[];
@@ -19,8 +11,6 @@ interface Props {
   onOpenBook: (book: Book) => void;
   onOpenProfile: (username: string) => void;
 }
-
-const POST_EMOJIS = ['❤️', '🔥', '😂', '😱', '👏', '📚'];
 
 export const FeedView: React.FC<Props> = ({ books, currentUser, onOpenBook, onOpenProfile }) => {
   const [posts, setPosts] = useState<PostItem[]>([]);
@@ -41,14 +31,12 @@ export const FeedView: React.FC<Props> = ({ books, currentUser, onOpenBook, onOp
       axios.get('/api/authors/ranking'),
       axios.get('/api/groups').catch(() => ({ data: { groups: [] } })),
     ]);
-    setPosts(pRes.data || []);
-    setRanking(rRes.data || []);
-    setGroups(gRes.data?.groups || []);
+    setPosts(Array.isArray(pRes.data) ? pRes.data : []);
+    setRanking(Array.isArray(rRes.data) ? rRes.data : []);
+    setGroups(Array.isArray(gRes.data?.groups) ? gRes.data.groups : []);
   };
 
-  useEffect(() => {
-    loadData();
-  }, []);
+  useEffect(() => { loadData(); }, []);
 
   const spawnFly = (emoji: string, e?: React.MouseEvent) => {
     const id = Date.now() + Math.random();
@@ -97,23 +85,15 @@ export const FeedView: React.FC<Props> = ({ books, currentUser, onOpenBook, onOp
   };
 
   const q = query.trim().toLowerCase();
-  const visiblePosts = posts.filter(
-    (p) => (feedFilter !== 'books' || Boolean(p.book_id)) && (!q || p.content.toLowerCase().includes(q) || p.user_name.toLowerCase().includes(q))
-  );
+  const visiblePosts = posts.filter((p) => (feedFilter !== 'books' || Boolean(p.book_id)) && (!q || p.content.toLowerCase().includes(q) || p.user_name.toLowerCase().includes(q)));
 
-return (
+  return (
     <div className="space-y-6">
-      {flying.map((f) => (
-        <span key={f.id} className="fixed text-2xl pointer-events-none z-50 animate-bounce" style={{ left: f.x - 12, top: f.y - 36 }}>
-          {f.emoji}
-        </span>
-      ))}
-
+      {flying.map((f) => <span key={f.id} className="fixed text-2xl pointer-events-none z-50 animate-bounce" style={{ left: f.x - 12, top: f.y - 36 }}>{f.emoji}</span>)}
       <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
         <Search className="w-4 h-4" style={{ color: 'var(--accent)' }} />
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Поиск по постам, авторам и цитатам..." className="flex-1 bg-transparent text-sm focus:outline-none" />
       </div>
-
       {books.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
           {books.slice(0, 6).map((b) => (
@@ -128,7 +108,6 @@ return (
           ))}
         </div>
       )}
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-5">
           <form onSubmit={handlePublish} className="rounded-2xl border p-5 space-y-3" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
@@ -139,89 +118,20 @@ return (
                 <option value="">Без привязки к книге</option>
                 {books.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}
               </select>
-              <button type="submit" className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
-                <Send className="w-4 h-4" /> Опубликовать
-              </button>
+              <button type="submit" className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}><Send className="w-4 h-4" /> Опубликовать</button>
             </div>
           </form>
-
           <div className="flex gap-2">
             {([['all', 'Вся лента'], ['books', 'С книгами']] as const).map(([id, lbl]) => (
-              <button key={id} type="button" onClick={() => setFeedFilter(id)} className="px-4 py-1.5 rounded-full border text-xs font-bold transition" style={feedFilter === id ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
-                {lbl}
-              </button>
+              <button key={id} type="button" onClick={() => setFeedFilter(id)} className="px-4 py-1.5 rounded-full border text-xs font-bold transition" style={feedFilter === id ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>{lbl}</button>
             ))}
           </div>
-
           <div className="space-y-4">
-            {visiblePosts.map((p) => {
-              const attachedBook = books.find((b) => b.id === p.book_id);
-              const postComments = commentsMap[p.id] || [];
-              return (
-                <div key={p.id} className="rounded-2xl border p-5 space-y-3" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
-                  <button type="button" onClick={() => onOpenProfile(p.user_name)} className="flex items-center gap-2.5 text-left">
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm border" style={{ backgroundColor: 'var(--accent-soft)', borderColor: 'var(--accent)', color: 'var(--accent)' }}>
-                      {p.user_name[0]?.toUpperCase()}
-                    </div>
-                    <div>
-                      <div className="font-semibold text-sm">{p.user_name}</div>
-                      <div className="text-[11px] opacity-70">{p.user_role}</div>
-                    </div>
-                  </button>
-
-                  <p className="text-sm leading-relaxed whitespace-pre-line">{p.content}</p>
-
-                  {attachedBook && (
-                    <div onClick={() => onOpenBook(attachedBook)} className="border rounded-xl p-3 flex items-center justify-between cursor-pointer" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}>
-                      <div className="flex items-center gap-2.5">
-                        <BookOpen className="w-4 h-4" style={{ color: 'var(--accent)' }} />
-                        <div>
-                          <div className="text-xs font-bold">{attachedBook.title}</div>
-                          <div className="text-[11px] opacity-70">{attachedBook.genre}</div>
-                        </div>
-                      </div>
-                      <span className="text-xs font-bold" style={{ color: 'var(--accent)' }}>Читать →</span>
-                    </div>
-                  )}
-
-                  <div className="pt-2 border-t flex items-center gap-4" style={{ borderColor: 'var(--border-color)' }}>
-                    <button type="button" onClick={(e) => handleLikePost(p.id, e)} className="flex items-center gap-1.5 text-xs opacity-85">
-                      <Heart className="w-4 h-4 text-rose-500" /> <span>{p.likes_count || 0}</span>
-                    </button>
-                    <button type="button" onClick={() => toggleComments(p.id)} className="flex items-center gap-1.5 text-xs opacity-85">
-                      <MessageCircle className="w-4 h-4 text-sky-400" /> <span>Комментарии</span>
-                    </button>
-                  </div>
-
-                  {openComments[p.id] && (
-                    <div className="pt-3 border-t space-y-2.5" style={{ borderColor: 'var(--border-color)' }}>
-                      {postComments.map((c: any) => (
-                        <div key={c.id} className="p-2.5 rounded-xl border text-xs space-y-1.5" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}>
-                          <div className="font-bold" style={{ color: 'var(--accent)' }}>{c.user_name}</div>
-                          <div>{c.text}</div>
-                          <div className="flex gap-1 pt-1">
-                            {POST_EMOJIS.map((em) => (
-                              <button key={em} type="button" onClick={(e) => spawnFly(em, e)} className="px-1.5 py-0.5 rounded border text-xs" style={{ borderColor: 'var(--border-color)' }}>
-                                {em}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                      <div className="flex gap-2">
-                        <input value={commentInputs[p.id] || ''} onChange={(e) => setCommentInputs((prev) => ({ ...prev, [p.id]: e.target.value }))} placeholder="Написать комментарий..." className="flex-1 border rounded-xl px-3 py-1.5 text-xs" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }} />
-                        <button type="button" onClick={() => submitComment(p.id)} className="px-3 py-1.5 rounded-xl text-xs font-bold" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
-                          Отправить
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            {visiblePosts.map((p) => (
+              <FeedPostCard key={p.id} post={p} attachedBook={books.find((b) => b.id === p.book_id)} commentsOpen={Boolean(openComments[p.id])} comments={commentsMap[p.id] || []} commentInput={commentInputs[p.id] || ''} onCommentInput={(val) => setCommentInputs((prev) => ({ ...prev, [p.id]: val }))} onSubmitComment={() => submitComment(p.id)} onToggleComments={() => toggleComments(p.id)} onLike={(e) => handleLikePost(p.id, e)} onSpawnEmoji={spawnFly} onOpenBook={onOpenBook} onOpenProfile={onOpenProfile} />
+            ))}
           </div>
         </div>
-
         <FeedSidebar ranking={ranking} groups={groups} onOpenProfile={onOpenProfile} />
       </div>
     </div>
