@@ -1,70 +1,91 @@
 import os
+import shutil
 import subprocess
 import sys
+import threading
 import time
 import webbrowser
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-BACKEND_DIR = ROOT / "backend"
-FRONTEND_DIR = ROOT / "frontend"
-DEPS = ["fastapi", "uvicorn", "sqlalchemy", "aiosqlite", "passlib", "bcrypt", "python-jose", "httpx", "python-multipart"]
+ROOT_DIR = Path(__file__).resolve().parent
+BACKEND_DIR = ROOT_DIR / "backend"
+FRONTEND_DIR = ROOT_DIR / "frontend"
 
-def ensure_backend_env() -> str:
-    venv_dir = BACKEND_DIR / "venv"
-    py_exe = venv_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    if not py_exe.exists():
-        print("🐍 Создаю виртуальное окружение backend/venv...", flush=True)
-        subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
-    check = subprocess.run([str(py_exe), "-c", "import fastapi, uvicorn, sqlalchemy, aiosqlite, passlib, jose, httpx"], capture_output=True)
-    if check.returncode != 0:
-        print("📦 Устанавливаю зависимости бэкенда...", flush=True)
-        subprocess.run([str(py_exe), "-m", "pip", "install", *DEPS, "--quiet"], check=False)
-    return str(py_exe)
+
+def _stream_output(prefix: str, proc: subprocess.Popen) -> None:
+    if not proc.stdout:
+        return
+    for line in proc.stdout:
+        text = line.rstrip()
+        if text:
+            print(f"[{prefix}] {text}", flush=True)
+
 
 def main() -> None:
-    procs: list[tuple[str, subprocess.Popen]] = []
-    py_exe = ensure_backend_env()
-
+    procs: list[subprocess.Popen] = []
     env = os.environ.copy()
-    node_dir = r"C:\Program Files\nodejs"
-    if os.path.isdir(node_dir) and node_dir.lower() not in env.get("PATH", "").lower():
-        env["PATH"] = f"{node_dir};{env.get('PATH', '')}"
+    env["PYTHONUNBUFFERED"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
 
-    npm_cmd = str(Path(node_dir) / "npm.cmd") if (Path(node_dir) / "npm.cmd").exists() else ("npm.cmd" if os.name == "nt" else "npm")
+    print("🚀 Запуск Verblume v2 (FastAPI + React/Vite)...", flush=True)
+
+    backend_cmd = [
+        sys.executable,
+        "-m",
+        "uvicorn",
+        "main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--reload",
+    ]
+    backend_proc = subprocess.Popen(
+        backend_cmd,
+        cwd=str(BACKEND_DIR),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=env,
+    )
+    procs.append(backend_proc)
+    threading.Thread(target=_stream_output, args=("API:8000", backend_proc), daemon=True).start()
+
+    npm_bin = shutil.which("npm.cmd") or shutil.which("npm")
+    if npm_bin and FRONTEND_DIR.exists():
+        frontend_proc = subprocess.Popen(
+            [npm_bin, "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"],
+            cwd=str(FRONTEND_DIR),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env=env,
+        )
+        procs.append(frontend_proc)
+        threading.Thread(target=_stream_output, args=("WEB:5173", frontend_proc), daemon=True).start()
+        time.sleep(2.0)
+        try:
+            webbrowser.open("http://localhost:5173")
+        except Exception:
+            pass
+    else:
+        print("⚠️ npm не найден в PATH, запущен только backend: http://localhost:8000/docs", flush=True)
 
     try:
-        print("🚀 Запуск Backend (FastAPI на http://localhost:8000)...", flush=True)
-        backend_proc = subprocess.Popen(
-            [py_exe, "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"],
-            cwd=str(BACKEND_DIR),
-            env=env,
-        )
-        procs.append(("Backend", backend_proc))
-
-        print("🎨 Запуск Frontend (Vite на http://localhost:5173)...", flush=True)
-        frontend_proc = subprocess.Popen(
-            [npm_cmd, "run", "dev"],
-            cwd=str(FRONTEND_DIR),
-            env=env,
-        )
-        procs.append(("Frontend", frontend_proc))
-
-        time.sleep(2.5)
-        print("🌐 Открываю http://localhost:5173 в браузере...", flush=True)
-        webbrowser.open("http://localhost:5173")
-
         while True:
-            for name, p in procs:
-                rc = p.poll()
-                if rc is not None:
-                    print(f"⚠️ Процесс {name} завершился с кодом {rc}!", flush=True)
+            for p in procs:
+                if p.poll() is not None:
+                    print(f"⏹ Процесс завершился с кодом {p.returncode}", flush=True)
                     return
-            time.sleep(1)
+            time.sleep(0.5)
     except KeyboardInterrupt:
-        print("\n⏹ Остановка серверов Verblume v2...", flush=True)
+        pass
     finally:
-        for _, p in procs:
+        for p in procs:
             if p.poll() is None:
                 try:
                     if os.name == "nt":
@@ -73,7 +94,8 @@ def main() -> None:
                         p.terminate()
                 except Exception:
                     pass
-        print("✅ Все процессы Verblume v2 завершены.", flush=True)
+        print("🛑 Verblume v2 остановлен.", flush=True)
+
 
 if __name__ == "__main__":
     main()
