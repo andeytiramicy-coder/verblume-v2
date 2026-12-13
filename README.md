@@ -44,6 +44,7 @@ verblume-v2/
 │   ├── media/
 │   │   ├── covers/
 │   │   └── videos/
+│   ├── community_routes.py
 │   ├── database.py
 │   ├── main.py
 │   ├── media_ai_routes.py
