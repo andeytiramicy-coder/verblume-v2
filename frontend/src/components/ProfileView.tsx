@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Edit3, Check, UserPlus, UserCheck, Sparkles, BookOpen } from 'lucide-react';
 import type { Book } from '../types';
+import { ProfileBadges } from './ProfileBadges';
 
 interface ProfileData {
   username: string;
@@ -24,11 +25,7 @@ interface Props {
 }
 
 const AVATARS = ['📚', '🦊', '🦉', '🐉', '✨', '🖋️', '🌙', '🔥'];
-const BANNERS = [
-  'from-amber-600 via-orange-700 to-slate-900',
-  'from-purple-700 via-indigo-800 to-slate-900',
-  'from-emerald-600 via-teal-800 to-slate-900',
-];
+const BANNERS = ['from-amber-600 via-orange-700 to-slate-900', 'from-purple-700 via-indigo-800 to-slate-900', 'from-emerald-600 via-teal-800 to-slate-900'];
 const GENRES = ['Фантастика', 'Фэнтези', 'ЛитРПГ', 'Постапокалипсис', 'Детектив', 'Мистика'];
 
 export const ProfileView: React.FC<Props> = ({ targetUsername, currentUser, allBooks, onOpenBook }) => {
@@ -38,15 +35,11 @@ export const ProfileView: React.FC<Props> = ({ targetUsername, currentUser, allB
   const [avatar, setAvatar] = useState('📚');
   const [bannerIdx, setBannerIdx] = useState(0);
   const [favGenre, setFavGenre] = useState('Фантастика');
-  const [subTab, setSubTab] = useState<'books' | 'shelf'>('books');
+  const [subTab, setSubTab] = useState<'books' | 'shelf' | 'badges'>('books');
 
   const isOwn = currentUser === targetUsername;
   const savedIds: number[] = (() => {
-    try {
-      return JSON.parse(localStorage.getItem('vb_shelf_' + targetUsername) || '[]');
-    } catch {
-      return [];
-    }
+    try { return JSON.parse(localStorage.getItem('vb_shelf_' + targetUsername) || '[]'); } catch { return []; }
   })();
   const shelfBooks = allBooks.filter((b) => savedIds.includes(b.id));
 
@@ -54,8 +47,7 @@ export const ProfileView: React.FC<Props> = ({ targetUsername, currentUser, allB
     setAvatar(localStorage.getItem('vb_av_' + targetUsername) || '📚');
     setBannerIdx(Number(localStorage.getItem('vb_bn_' + targetUsername) || 0));
     setFavGenre(localStorage.getItem('vb_fg_' + targetUsername) || 'Фантастика');
-    axios
-      .get('/api/profile/' + encodeURIComponent(targetUsername), { params: { viewer: currentUser } })
+    axios.get('/api/profile/' + encodeURIComponent(targetUsername), { params: { viewer: currentUser } })
       .then((res) => {
         const bio = localStorage.getItem('vb_bio_' + targetUsername) || res.data.bio || '';
         setProfile({ ...res.data, bio });
@@ -64,17 +56,7 @@ export const ProfileView: React.FC<Props> = ({ targetUsername, currentUser, allB
       .catch(() => {
         const userBooks = allBooks.filter((b) => b.author === targetUsername);
         const bio = localStorage.getItem('vb_bio_' + targetUsername) || 'Читатель и автор Verblume v2';
-        setProfile({
-          username: targetUsername,
-          role: 'author',
-          bio,
-          followers_count: 0,
-          following_count: 0,
-          is_subscribed: false,
-          total_likes: userBooks.reduce((s, b) => s + (b.likes_count || 0), 0),
-          books: userBooks,
-          posts: [],
-        });
+        setProfile({ username: targetUsername, role: 'author', bio, followers_count: 0, following_count: 0, is_subscribed: false, total_likes: userBooks.reduce((s, b) => s + (b.likes_count || 0), 0), books: userBooks, posts: [] });
         setBioDraft(bio);
       });
   }, [targetUsername, currentUser, allBooks.length]);
@@ -116,14 +98,9 @@ export const ProfileView: React.FC<Props> = ({ targetUsername, currentUser, allB
           </div>
           <div className="flex flex-col justify-between items-end gap-3 pt-2">
             {isOwn ? (
-              <button type="button" onClick={() => setEditing(!editing)} className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}>
-                <Edit3 className="w-3.5 h-3.5" /> {editing ? 'Закрыть' : 'Настроить профиль'}
-              </button>
+              <button type="button" onClick={() => setEditing(!editing)} className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}><Edit3 className="w-3.5 h-3.5" /> {editing ? 'Закрыть' : 'Настроить профиль'}</button>
             ) : (
-              <button type="button" onClick={handleSubscribe} className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
-                {profile.is_subscribed ? <UserCheck className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
-                <span>{profile.is_subscribed ? 'Вы подписаны' : 'Подписаться'}</span>
-              </button>
+              <button type="button" onClick={handleSubscribe} className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>{profile.is_subscribed ? <UserCheck className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}<span>{profile.is_subscribed ? 'Вы подписаны' : 'Подписаться'}</span></button>
             )}
             <div className="flex gap-4 text-center border rounded-xl px-4 py-2" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}>
               <div><div className="text-sm font-bold">{profile.books.length}</div><div className="text-[11px] opacity-65">Книг</div></div>
@@ -146,22 +123,26 @@ export const ProfileView: React.FC<Props> = ({ targetUsername, currentUser, allB
         </div>
       )}
 
-      <div className="flex gap-2">
-        {([['books', 'Книги автора'], ['shelf', 'Моя полка']] as const).map(([id, lbl]) => (
+      <div className="flex gap-2 flex-wrap">
+        {([['books', 'Книги автора'], ['shelf', 'Моя полка'], ['badges', 'Достижения и посты']] as const).map(([id, lbl]) => (
           <button key={id} type="button" onClick={() => setSubTab(id)} className="px-4 py-1.5 rounded-xl border text-xs font-bold" style={subTab === id ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>{lbl}</button>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {shownBooks.map((b) => (
-          <div key={b.id} onClick={() => onOpenBook(b)} className="rounded-2xl border p-4 cursor-pointer space-y-2" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
-            <div className="text-xs font-bold" style={{ color: 'var(--accent)' }}>{b.genre}</div>
-            <div className="font-bold text-base">{b.title}</div>
-            <p className="text-xs opacity-75 line-clamp-2">{b.description}</p>
-            <div className="text-xs font-bold flex items-center gap-1 pt-1" style={{ color: 'var(--accent)' }}><BookOpen className="w-3.5 h-3.5" /> Открыть →</div>
-          </div>
-        ))}
-      </div>
+      {subTab === 'badges' ? (
+        <ProfileBadges booksCount={profile.books.length} shelfCount={shelfBooks.length} likesCount={profile.total_likes} posts={profile.posts} />
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {shownBooks.map((b) => (
+            <div key={b.id} onClick={() => onOpenBook(b)} className="rounded-2xl border p-4 cursor-pointer space-y-2" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
+              <div className="text-xs font-bold" style={{ color: 'var(--accent)' }}>{b.genre}</div>
+              <div className="font-bold text-base">{b.title}</div>
+              <p className="text-xs opacity-75 line-clamp-2">{b.description}</p>
+              <div className="text-xs font-bold flex items-center gap-1 pt-1" style={{ color: 'var(--accent)' }}><BookOpen className="w-3.5 h-3.5" /> Открыть →</div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
