@@ -1409,3 +1409,5 @@
 [WEB:5173]     at afterConnectMultiple (node:net:2162:7)
 [WEB:5173] [2m13:21:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/AppSidebar.tsx[22m
 [WEB:5173] [2m13:22:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/FeedView.tsx[22m
+[WEB:5173] [2m13:23:37[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[WEB:5173] [2m13:24:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/App.tsx[22m

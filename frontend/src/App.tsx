@@ -93,7 +93,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col md:flex-row transition-colors" style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)' }}>
       <AppSidebar tab={tab} user={vb.user} onSelectTab={(t) => { vb.setActiveBook(null); setTab(t); }} onOpenProfile={openProfile} onOpenAuth={() => setAuthModal(true)} />
       <main className="flex-1 max-w-6xl w-full mx-auto p-6">
-        {tab === 'feed' && <FeedView books={vb.books} currentUser={vb.user} onOpenBook={openBookAndSaveShelf} onOpenProfile={openProfile} />}
+        {tab === 'feed' && <FeedView books={vb.books} currentUser={vb.user} onOpenBook={openBookAndSaveShelf} onOpenProfile={openProfile} onOpenChat={(r) => { setRoomId(r); setTab('chat'); }} />}
         {tab === 'books' && <ShowcaseReader books={vb.books} activeBook={vb.activeBook} chapters={vb.chapters} curChapter={vb.curChapter} setCurChapter={vb.setCurChapter} fontSize={vb.fontSize} setFontSize={vb.setFontSize} comments={vb.comments} newComment={vb.newComment} setNewComment={vb.setNewComment} onOpenBook={openBookAndSaveShelf} onBack={() => vb.setActiveBook(null)} onAddComment={vb.addComment} onReact={vb.reactComment} onOpenChat={(r) => { setRoomId(r); setTab('chat'); }} onOpenProfile={openProfile} />}
         {tab === 'shorts' && <ShortsLive books={vb.books} username={uname} onOpenBook={openBookAndSaveShelf} onLikeBook={vb.likeBook} onOpenChat={(r) => { setRoomId(r); setTab('chat'); }} onOpenProfile={openProfile} />}
         {tab === 'chat' && <ClubChat books={vb.books} roomId={roomId} setRoomId={setRoomId} messages={vb.messages} chatInput={vb.chatInput} setChatInput={vb.setChatInput} onSend={vb.sendChat} />}
