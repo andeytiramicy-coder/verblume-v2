@@ -7531,6 +7531,7 @@ verblume-v2/
 │   │   │   ├── BloomMascot.tsx
 │   │   │   ├── BloomPanels.tsx
 │   │   │   ├── BookComments.tsx
+│   │   │   ├── BookShowcaseGrid.tsx
 │   │   │   ├── ClubChat.tsx
 │   │   │   ├── FeedPostCard.tsx
 │   │   │   ├── FeedSidebar.tsx
