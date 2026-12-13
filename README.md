@@ -7550,6 +7550,7 @@ verblume-v2/
 │   │   │   ├── SettingsView.tsx
 │   │   │   ├── ShortsLive.tsx
 │   │   │   ├── ShowcaseReader.tsx
+│   │   │   ├── StudioCoverBox.tsx
 │   │   │   ├── StudioEditorPane.tsx
 │   │   │   └── ThemeSettingsModal.tsx
 │   │   ├── data/
