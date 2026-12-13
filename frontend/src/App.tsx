@@ -6,11 +6,11 @@ import { FeedView } from './components/FeedView';
 import { ShowcaseReader } from './components/ShowcaseReader';
 import { ShortsLive } from './components/ShortsLive';
 import { ClubChat } from './components/ClubChat';
-import { AuthorStudio } from './components/AuthorStudio';
+import { LibraryHubView } from './components/LibraryHubView';
+import { MoreStudioHub } from './components/MoreStudioHub';
 import { ProfileView } from './components/ProfileView';
 import { AuthModal } from './components/AuthModal';
 import { BloomMascot } from './components/BloomMascot';
-import { ThemeSettingsModal } from './components/ThemeSettingsModal';
 import { SettingsView } from './components/SettingsView';
 import { type ThemePresetId, applyThemeToDocument } from './themeEngine';
 
@@ -19,12 +19,11 @@ export default function App() {
   const [theme, setTheme] = useState<ThemePresetId>((localStorage.getItem('vb_theme') as ThemePresetId) || 'default');
   const [customBase, setCustomBase] = useState<'dark' | 'light'>(savedCustom?.base || 'dark');
   const [customAccent, setCustomAccent] = useState<string>(savedCustom?.accent || '#e67700');
-  const [themeOpen, setThemeOpen] = useState(false);
 
   const [tab, setTab] = useState<TabId>('feed');
   const [roomId, setRoomId] = useState('general');
   const vb = useVerblume(tab, roomId, setTab);
-  const [profileTarget, setProfileTarget] = useState<string>('Алексей Ветров');
+  const [profileTarget, setProfileTarget] = useState<string>('Admin');
 
   const [authModal, setAuthModal] = useState(false);
   const [isRegister, setIsRegister] = useState(false);
@@ -42,9 +41,10 @@ export default function App() {
 
   useEffect(() => { applyThemeToDocument(theme, customBase, customAccent); }, [theme, customBase, customAccent]);
 
-  const openProfile = (uname: string) => { setProfileTarget(uname); setTab('profile'); };
+  const uname = vb.user?.username || 'Admin';
+  const openProfile = (u: string) => { setProfileTarget(u); setTab('profile'); };
   const openBookAndSaveShelf = (b: any) => {
-    const key = 'vb_shelf_' + (vb.user?.username || 'Алексей Ветров');
+    const key = 'vb_shelf_' + uname;
     const prev: number[] = JSON.parse(localStorage.getItem(key) || '[]');
     if (!prev.includes(b.id)) localStorage.setItem(key, JSON.stringify([b.id, ...prev]));
     setTab('books');
@@ -81,31 +81,28 @@ export default function App() {
   const publishBook = async (e: React.FormEvent) => {
     e.preventDefault();
     const html = chText.split('\n').filter(Boolean).map((p) => '<p>' + p + '</p>').join('');
-    await axios.post('/api/books', { title, author: vb.user?.username || 'Автор Verblume', genre, description: desc, teaser: teaser || chText.slice(0, 140), chapter_title: chTitle, chapter_html: html });
+    await axios.post('/api/books', { title, author: uname, genre, description: desc, teaser: teaser || chText.slice(0, 140), chapter_title: chTitle, chapter_html: html });
     setTitle(''); setDesc(''); setTeaser(''); setChText('');
     await vb.loadBooks();
     setTab('books');
   };
 
-  const handleSelectTab = (t: TabId) => {
-    vb.setActiveBook(null);
-    if (t === 'profile') setProfileTarget(vb.user?.username || 'Алексей Ветров');
-    setTab(t);
-  };
+  const studioProps = { title, setTitle, genre, setGenre, desc, setDesc, teaser, setTeaser, chTitle, setChTitle, chText, setChText, aiLoading, onImport: handleFileImport, onAiAssist: runAiAssist, onPublish: publishBook };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row transition-colors" style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)' }}>
-      <AppSidebar tab={tab} user={vb.user} onSelectTab={handleSelectTab} onOpenTheme={() => setThemeOpen(true)} onOpenProfile={openProfile} onLogout={() => { localStorage.removeItem('vb_user'); vb.setUser(null); }} onOpenAuth={() => setAuthModal(true)} />
+      <AppSidebar tab={tab} user={vb.user} onSelectTab={(t) => { vb.setActiveBook(null); setTab(t); }} onOpenProfile={openProfile} onOpenAuth={() => setAuthModal(true)} />
       <main className="flex-1 max-w-6xl w-full mx-auto p-6">
         {tab === 'feed' && <FeedView books={vb.books} currentUser={vb.user} onOpenBook={openBookAndSaveShelf} onOpenProfile={openProfile} />}
         {tab === 'books' && <ShowcaseReader books={vb.books} activeBook={vb.activeBook} chapters={vb.chapters} curChapter={vb.curChapter} setCurChapter={vb.setCurChapter} fontSize={vb.fontSize} setFontSize={vb.setFontSize} comments={vb.comments} newComment={vb.newComment} setNewComment={vb.setNewComment} onOpenBook={openBookAndSaveShelf} onBack={() => vb.setActiveBook(null)} onAddComment={vb.addComment} onReact={vb.reactComment} onOpenChat={(r) => { setRoomId(r); setTab('chat'); }} onOpenProfile={openProfile} />}
-        {tab === 'shorts' && <ShortsLive books={vb.books} username={vb.user?.username || 'Гость'} onOpenBook={openBookAndSaveShelf} onLikeBook={vb.likeBook} onOpenChat={(r) => { setRoomId(r); setTab('chat'); }} onOpenProfile={openProfile} />}
+        {tab === 'shorts' && <ShortsLive books={vb.books} username={uname} onOpenBook={openBookAndSaveShelf} onLikeBook={vb.likeBook} onOpenChat={(r) => { setRoomId(r); setTab('chat'); }} onOpenProfile={openProfile} />}
         {tab === 'chat' && <ClubChat books={vb.books} roomId={roomId} setRoomId={setRoomId} messages={vb.messages} chatInput={vb.chatInput} setChatInput={vb.setChatInput} onSend={vb.sendChat} />}
-        {tab === 'studio' && <AuthorStudio title={title} setTitle={setTitle} genre={genre} setGenre={setGenre} desc={desc} setDesc={setDesc} teaser={teaser} setTeaser={setTeaser} chTitle={chTitle} setChTitle={setChTitle} chText={chText} setChText={setChText} aiLoading={aiLoading} onImport={handleFileImport} onAiAssist={runAiAssist} onPublish={publishBook} />}
-        {tab === 'profile' && <ProfileView targetUsername={profileTarget} currentUser={vb.user?.username || 'Алексей Ветров'} allBooks={vb.books} onOpenBook={openBookAndSaveShelf} onOpenProfile={openProfile} />}
+        {tab === 'library' && <LibraryHubView books={vb.books} username={uname} onOpenBook={openBookAndSaveShelf} onOpenProfile={openProfile} onOpenChat={(r) => { setRoomId(r); setTab('chat'); }} />}
+        {tab === 'more' && <MoreStudioHub books={vb.books} username={uname} onOpenBook={openBookAndSaveShelf} onOpenMiniSite={() => openProfile(uname)} onReloadBooks={vb.loadBooks} studioProps={studioProps} />}
+        {tab === 'profile' && <ProfileView targetUsername={profileTarget} currentUser={uname} allBooks={vb.books} onOpenBook={openBookAndSaveShelf} onOpenProfile={openProfile} />}
+        {tab === 'settings' && <SettingsView user={vb.user} onUpdateUser={vb.setUser} onOpenAuth={() => setAuthModal(true)} theme={theme} customBase={customBase} customAccent={customAccent} onSelectTheme={setTheme} onChangeCustom={(b, a) => { setCustomBase(b); setCustomAccent(a); }} onPrefsChange={(p) => vb.setFontSize(p.defaultFontSize)} />}
       </main>
       <BloomMascot currentTab={tab} books={vb.books} onNavigate={(t) => setTab(t as TabId)} onOpenBook={openBookAndSaveShelf} />
-      <ThemeSettingsModal open={themeOpen} onClose={() => setThemeOpen(false)} theme={theme} customBase={customBase} customAccent={customAccent} onSelectTheme={setTheme} onChangeCustom={(b, a) => { setCustomBase(b); setCustomAccent(a); }} />
       {authModal && <AuthModal isRegister={isRegister} setIsRegister={setIsRegister} loginInput={loginInput} setLoginInput={setLoginInput} emailInput={emailInput} setEmailInput={setEmailInput} passwordInput={passwordInput} setPasswordInput={setPasswordInput} onSubmit={handleAuth} onClose={() => setAuthModal(false)} />}
     </div>
   );
