@@ -7524,6 +7524,7 @@ verblume-v2/
 │   │   │   ├── react.svg
 │   │   │   └── vite.svg
 │   │   ├── components/
+│   │   │   ├── AppSidebar.tsx
 │   │   │   ├── AuthModal.tsx
 │   │   │   ├── AuthorStudio.tsx
 │   │   │   ├── BloomCatSvg.tsx
