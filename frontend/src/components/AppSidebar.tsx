@@ -30,6 +30,7 @@ export const AppSidebar: React.FC<Props> = ({ tab, user, onSelectTab, onOpenProf
 
   return (
     <aside
+      data-tour="sidebar-nav"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={'w-full border-b md:border-b-0 md:border-r py-3 shrink-0 md:sticky md:top-0 md:h-screen z-30 overflow-hidden transition-[width] duration-300 ease-in-out ' + (expanded ? 'md:w-64' : 'md:w-[68px]')}
