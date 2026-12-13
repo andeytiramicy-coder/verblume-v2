@@ -7529,6 +7529,7 @@ verblume-v2/
 │   │   │   ├── BloomMascot.tsx
 │   │   │   ├── BookComments.tsx
 │   │   │   ├── ClubChat.tsx
+│   │   │   ├── FeedSidebar.tsx
 │   │   │   ├── FeedView.tsx
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ShortsLive.tsx
