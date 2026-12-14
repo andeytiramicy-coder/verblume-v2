@@ -1,6 +1,17 @@
 import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import type { Book, Chapter, ChatMsg } from './types';
+import {
+  enqueueOfflineComment,
+  flushOfflineCommentQueue,
+  getQueuedCommentsForBook,
+  loadOfflineBooks,
+  loadOfflineChapters,
+  loadOfflineComments,
+  saveOfflineBooks,
+  saveOfflineChapters,
+  saveOfflineComments,
+} from './offlineSync';
 
 const FALLBACK_BOOKS: Book[] = [
   { id: 1, title: 'Код Архитектора', author: 'Алексей Ветров', genre: 'ЛитРПГ и Фантастика', description: 'Программист попадает в цифровую вселенную с правом переписывать законы магии.', teaser: 'Компиляция реальности началась без предупреждения...', likes_count: 142, chars_count: 118400, color: '#2563eb' },
@@ -29,13 +40,28 @@ export function useVerblume(tab: string, roomId: string, setTab: (t: any) => voi
   const likingIdsRef = useRef<Set<number>>(new Set());
 
   const loadBooks = async () => {
+    const cached = loadOfflineBooks();
+    if (cached.length > 0) setBooks(cached);
     try {
       const res = await axios.get('/api/books');
-      if (Array.isArray(res.data) && res.data.length > 0) setBooks(res.data);
+      if (Array.isArray(res.data) && res.data.length > 0) {
+        setBooks(res.data);
+        saveOfflineBooks(res.data);
+      }
     } catch {}
   };
 
-  useEffect(() => { loadBooks(); }, []);
+  useEffect(() => {
+    loadBooks();
+    flushOfflineCommentQueue();
+    const onOnline = () => {
+      flushOfflineCommentQueue().then((sent) => {
+        if (sent > 0 && activeBook) fetchBookComments(activeBook.id);
+      });
+    };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, []);
 
   useEffect(() => {
     if (tab !== 'chat' && tab !== 'shorts') return;
@@ -60,21 +86,34 @@ export function useVerblume(tab: string, roomId: string, setTab: (t: any) => voi
   }, [tab, roomId]);
 
   const fetchBookComments = async (bookId: number) => {
+    const queued = getQueuedCommentsForBook(bookId);
     try {
       const res = await axios.get(`/api/books/${bookId}/comments`);
-      setComments(Array.isArray(res.data) ? res.data : []);
+      const list = Array.isArray(res.data) ? res.data : [];
+      saveOfflineComments(bookId, list);
+      setComments([...queued, ...list]);
     } catch {
-      setComments([]);
+      setComments([...queued, ...loadOfflineComments(bookId)]);
     }
   };
 
-  const openReader = async (book: Book) => {
+const openReader = async (book: Book) => {
     setActiveBook(book);
     setCurChapter(0);
+    const cachedCh = loadOfflineChapters(book.id);
+    if (cachedCh.length > 0) setChapters(cachedCh);
     await Promise.all([
       axios.get(`/api/books/${book.id}/chapters`)
-        .then((res) => setChapters(Array.isArray(res.data) ? res.data : []))
-        .catch(() => setChapters([])),
+        .then((res) => {
+          const ch = Array.isArray(res.data) ? res.data : [];
+          if (ch.length > 0) {
+            setChapters(ch);
+            saveOfflineChapters(book.id, ch);
+          }
+        })
+        .catch(() => {
+          if (cachedCh.length === 0) setChapters([]);
+        }),
       fetchBookComments(book.id),
     ]);
   };
@@ -102,11 +141,24 @@ export function useVerblume(tab: string, roomId: string, setTab: (t: any) => voi
     const authorName = user?.username || 'Гость';
     const tempId = Date.now();
     setNewComment('');
-    setComments((prev) => [{ id: tempId, user_name: authorName, text, created_at: 'только что', reactions: [] }, ...prev]);
+    const isOffline = typeof navigator !== 'undefined' && !navigator.onLine;
+    setComments((prev) => [
+      { id: tempId, user_name: authorName, text: isOffline ? text + ' (ожидает сеть)' : text, created_at: 'только что', reactions: [] },
+      ...prev,
+    ]);
     try {
+      if (isOffline) throw new Error('offline');
       await axios.post(`/api/books/${activeBook.id}/comments`, { user_name: authorName, text });
       await fetchBookComments(activeBook.id);
-    } catch {}
+    } catch {
+      enqueueOfflineComment({
+        id: tempId,
+        bookId: activeBook.id,
+        user_name: authorName,
+        text,
+        created_at: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+      });
+    }
   };
 
   const reactComment = async (commentId: number, emoji: string) => {
