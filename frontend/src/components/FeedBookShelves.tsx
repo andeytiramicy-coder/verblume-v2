@@ -1,14 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Book } from '../types';
+import { GENRES_TREE } from '../data/genresTree';
 
 interface Props {
   books: Book[];
   searchQuery: string;
   onOpenBook: (book: Book) => void;
 }
-
-const GENRE_FILTERS = ['Все жанры', 'ЛитРПГ и Фантастика', 'Постапокалипсис', 'Фэнтези', 'Молодёжная проза (YA)', 'Триллер и Хоррор'];
 
 const BookCarouselRow: React.FC<{
   title: string;
@@ -104,13 +103,19 @@ const BookCarouselRow: React.FC<{
 };
 
 export const FeedBookShelves: React.FC<Props> = ({ books, searchQuery, onOpenBook }) => {
-  const [genre, setGenre] = useState('Все жанры');
+  const [catId, setCatId] = useState('all');
+  const [subId, setSubId] = useState('all');
   const q = searchQuery.trim().toLowerCase();
 
+  const activeCat = GENRES_TREE.find((c) => c.id === catId) || GENRES_TREE[0];
+  const activeSub = activeCat.subgenres.find((s) => s.id === subId);
+
   const filtered = books.filter((b) => {
-    const matchG = genre === 'Все жанры' || (b.genre || '').toLowerCase().includes(genre.toLowerCase().split(' ')[0]);
-    const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
-    return matchG && matchQ;
+    const hay = `${b.genre || ''} ${b.description || ''} ${b.title || ''}`.toLowerCase();
+    const matchCat = activeCat.id === 'all' || activeCat.keywords.some((kw) => hay.includes(kw));
+    const matchSub = !activeSub || activeSub.keywords.some((kw) => hay.includes(kw));
+    const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || hay.includes(q);
+    return matchCat && matchSub && matchQ;
   });
 
   const topBooks = [...filtered].sort((a, b) => (b.likes_count || 0) - (a.likes_count || 0)).slice(0, 12);
@@ -118,13 +123,45 @@ export const FeedBookShelves: React.FC<Props> = ({ books, searchQuery, onOpenBoo
   const updatedBooks = filtered.slice(0, 12);
 
   return (
-    <div className="space-y-6 min-w-0">
-      <div className="flex gap-2 flex-wrap">
-        {GENRE_FILTERS.map((g) => (
-          <button key={g} type="button" onClick={() => setGenre(g)} className="px-3.5 py-1.5 rounded-full border text-xs font-bold transition" style={genre === g ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
-            {g}
-          </button>
-        ))}
+    <div className="space-y-5 min-w-0">
+      <div className="space-y-2.5">
+        <div className="flex gap-2 flex-wrap">
+          {GENRES_TREE.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => { setCatId(c.id); setSubId('all'); }}
+              className="px-3.5 py-1.5 rounded-full border text-xs font-bold transition"
+              style={catId === c.id ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        {activeCat.subgenres.length > 0 && (
+          <div className="flex gap-1.5 flex-wrap pl-1">
+            <button
+              type="button"
+              onClick={() => setSubId('all')}
+              className="px-3 py-1 rounded-full border text-[11px] font-semibold transition"
+              style={subId === 'all' ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)', opacity: 0.8 }}
+            >
+              Все поджанры ({activeCat.label})
+            </button>
+            {activeCat.subgenres.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setSubId(s.id)}
+                className="px-3 py-1 rounded-full border text-[11px] font-semibold transition"
+                style={subId === s.id ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)', opacity: 0.8 }}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <BookCarouselRow title="Топ книг" subtitle="Самые популярные среди читателей" list={topBooks} mode="top" onOpenBook={onOpenBook} />
       <BookCarouselRow title="Новинки" subtitle="Свежие истории на платформе" list={newBooks} mode="new" onOpenBook={onOpenBook} />
