@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Star, BookOpen } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star, BookOpen, Train } from "lucide-react";
 
 const SAMPLE_BOOKS = [
   { id: 1, title: "Тень ветра", author: "Карлос Руис Сафон", rating: 4.9, genre: "Мистика", coverColor: "linear-gradient(135deg, #1e3a8a, #3b82f6)" },
@@ -14,32 +14,28 @@ const SAMPLE_BOOKS = [
 
 export default function BookStreamCarousel({ books = SAMPLE_BOOKS, onSelectBook }) {
   const trackRef = useRef(null);
-  const [scrollPercent, setScrollPercent] = useState(0);
+  const [trainPos, setTrainPos] = useState(0);
 
   const handleTrackScroll = () => {
     const el = trackRef.current;
     if (!el) return;
     const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll <= 0) {
-      setScrollPercent(0);
-      return;
-    }
-    setScrollPercent(Math.round((el.scrollLeft / maxScroll) * 100));
+    setTrainPos(maxScroll > 0 ? Math.round((el.scrollLeft / maxScroll) * 100) : 0);
   };
 
-  const handleSliderChange = (e) => {
+  const handleTrainMove = (e) => {
     const val = Number(e.target.value);
-    setScrollPercent(val);
+    setTrainPos(val);
     const el = trackRef.current;
     if (!el) return;
     const maxScroll = el.scrollWidth - el.clientWidth;
     el.scrollLeft = (val / 100) * maxScroll;
   };
 
-  const scrollByStep = (direction) => {
+  const stepTrain = (dir) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * 420, behavior: "smooth" });
+    el.scrollBy({ left: dir * 420, behavior: "smooth" });
   };
 
   return (
@@ -50,46 +46,18 @@ export default function BookStreamCarousel({ books = SAMPLE_BOOKS, onSelectBook 
         boxSizing: "border-box",
         backgroundColor: "#18181b",
         color: "#fafafa",
-        borderRadius: "16px",
-        padding: "18px",
+        borderRadius: "18px",
+        padding: "20px",
         marginBottom: "24px",
+        border: "1px solid #27272a",
         overflow: "hidden",
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "14px", flexWrap: "wrap" }}>
-        <h2 style={{ margin: 0, fontSize: "18px", display: "flex", alignItems: "center", gap: "8px" }}>
-          <BookOpen size={20} color="#a78bfa" /> Поток книг
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
+        <h2 style={{ margin: 0, fontSize: "20px", display: "flex", alignItems: "center", gap: "8px" }}>
+          <BookOpen size={22} color="#a78bfa" /> Книжный экспресс
         </h2>
-
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: "1 1 240px", maxWidth: "420px" }}>
-          <button
-            type="button"
-            onClick={() => scrollByStep(-1)}
-            style={{ background: "#27272a", color: "#fff", border: "none", borderRadius: "8px", padding: "6px", cursor: "pointer", flexShrink: 0 }}
-            title="Назад"
-          >
-            <ChevronLeft size={18} />
-          </button>
-
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={scrollPercent}
-            onChange={handleSliderChange}
-            aria-label="Ползунок потока книг"
-            style={{ flex: 1, cursor: "pointer", accentColor: "#8b5cf6" }}
-          />
-
-          <button
-            type="button"
-            onClick={() => scrollByStep(1)}
-            style={{ background: "#27272a", color: "#fff", border: "none", borderRadius: "8px", padding: "6px", cursor: "pointer", flexShrink: 0 }}
-            title="Вперёд"
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
+        <span style={{ fontSize: "13px", color: "#a1a1aa" }}>Двигай ползунок снизу, чтобы катить ленту книг ({trainPos}%)</span>
       </div>
 
       <div
@@ -101,8 +69,7 @@ export default function BookStreamCarousel({ books = SAMPLE_BOOKS, onSelectBook 
           flexWrap: "nowrap",
           gap: "16px",
           overflowX: "auto",
-          scrollBehavior: "auto",
-          paddingBottom: "8px",
+          paddingBottom: "12px",
           width: "100%",
         }}
       >
@@ -111,13 +78,13 @@ export default function BookStreamCarousel({ books = SAMPLE_BOOKS, onSelectBook 
             key={book.id}
             onClick={() => onSelectBook && onSelectBook(book)}
             style={{
-              flex: "0 0 185px",
-              width: "185px",
-              minWidth: "185px",
-              maxWidth: "185px",
+              flex: "0 0 190px",
+              width: "190px",
+              minWidth: "190px",
+              maxWidth: "190px",
               flexShrink: 0,
               backgroundColor: "#27272a",
-              borderRadius: "12px",
+              borderRadius: "14px",
               padding: "12px",
               boxSizing: "border-box",
               cursor: "pointer",
@@ -130,8 +97,8 @@ export default function BookStreamCarousel({ books = SAMPLE_BOOKS, onSelectBook 
             <div>
               <div
                 style={{
-                  height: "190px",
-                  borderRadius: "8px",
+                  height: "195px",
+                  borderRadius: "10px",
                   background: book.coverColor,
                   display: "flex",
                   alignItems: "flex-end",
@@ -145,22 +112,69 @@ export default function BookStreamCarousel({ books = SAMPLE_BOOKS, onSelectBook 
               >
                 {book.genre}
               </div>
-              <h3 style={{ margin: "0 0 4px 0", fontSize: "15px", lineHeight: 1.3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              <h3 style={{ margin: "0 0 4px 0", fontSize: "15px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 {book.title}
               </h3>
               <p style={{ margin: "0 0 8px 0", fontSize: "12px", color: "#a1a1aa", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 {book.author}
               </p>
             </div>
-
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "#fbbf24" }}>
               <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                 <Star size={14} fill="#fbbf24" /> {book.rating}
               </span>
-              <span style={{ color: "#a78bfa", fontWeight: 600 }}>Читать →</span>
+              <span style={{ color: "#a78bfa", fontWeight: 600 }}>Открыть →</span>
             </div>
           </article>
         ))}
+      </div>
+
+<div
+        style={{
+          marginTop: "14px",
+          padding: "12px 16px",
+          backgroundColor: "#09090b",
+          borderRadius: "14px",
+          border: "1px solid #3f3f46",
+          display: "flex",
+          alignItems: "center",
+          gap: "12px",
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => stepTrain(-1)}
+          style={{ background: "#27272a", color: "#fff", border: "none", borderRadius: "10px", padding: "8px 10px", cursor: "pointer", flexShrink: 0 }}
+          title="Влево"
+        >
+          <ChevronLeft size={20} />
+        </button>
+
+        <Train size={20} color="#a78bfa" style={{ flexShrink: 0 }} />
+
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={trainPos}
+          onChange={handleTrainMove}
+          aria-label="Ползунок-поезд для книг"
+          style={{
+            flex: 1,
+            height: "12px",
+            cursor: "grab",
+            accentColor: "#8b5cf6",
+          }}
+        />
+
+        <button
+          type="button"
+          onClick={() => stepTrain(1)}
+          style={{ background: "#27272a", color: "#fff", border: "none", borderRadius: "10px", padding: "8px 10px", cursor: "pointer", flexShrink: 0 }}
+          title="Вправо"
+        >
+          <ChevronRight size={20} />
+        </button>
       </div>
     </section>
   );
