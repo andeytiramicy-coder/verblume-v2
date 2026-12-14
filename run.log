@@ -2426,3 +2426,316 @@
 [API:8000] ModuleNotFoundError: No module named 'aiosqlite'
 ⏹ Процесс завершился с кодом 1
 🛑 Verblume v2 остановлен.
+🚀 Запуск Verblume v2 (FastAPI + React/Vite)...
+[API:8000] INFO:     Will watch for changes in these directories: ['C:\\Projects\\verblume-v2\\backend']
+[API:8000] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[API:8000] INFO:     Started reloader process [9920] using WatchFiles
+[WEB:5173] > frontend@0.0.0 dev
+[WEB:5173] > vite --host 0.0.0.0 --port 5173
+[WEB:5173]   [32m[1mVITE[22m v8.4.2[39m  [2mready in [0m[1m254[22m[2m[0m ms[22m
+[WEB:5173]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[WEB:5173]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.56.1:[1m5173[22m/[39m  [2mEthernet 2[22m
+[WEB:5173]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.0.15:[1m5173[22m/[39m  [2mLAN[22m
+[WEB:5173] [2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[API:8000] Process SpawnProcess-1:
+[API:8000] Traceback (most recent call last):
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+[API:8000]     self.run()
+[API:8000]     ~~~~~~~~^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+[API:8000]     self._target(*self._args, **self._kwargs)
+[API:8000]     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+[API:8000]     target(sockets=sockets)
+[API:8000]     ~~~~~~^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 65, in run
+[API:8000]     return asyncio.run(self.serve(sockets=sockets))
+[API:8000]            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 205, in run
+[API:8000]     return runner.run(main)
+[API:8000]            ~~~~~~~~~~^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 128, in run
+[API:8000]     return self._loop.run_until_complete(task)
+[API:8000]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\base_events.py", line 724, in run_until_complete
+[API:8000]     return future.result()
+[API:8000]            ~~~~~~~~~~~~~^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 69, in serve
+[API:8000]     await self._serve(sockets)
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 76, in _serve
+[API:8000]     config.load()
+[API:8000]     ~~~~~~~~~~~^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\config.py", line 434, in load
+[API:8000]     self.loaded_app = import_from_string(self.app)
+[API:8000]                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\importer.py", line 22, in import_from_string
+[API:8000]     raise exc from None
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\importer.py", line 19, in import_from_string
+[API:8000]     module = importlib.import_module(module_str)
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\importlib\__init__.py", line 88, in import_module
+[API:8000]     return _bootstrap._gcd_import(name[level:], package, level)
+[API:8000]            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "<frozen importlib._bootstrap>", line 1389, in _gcd_import
+[API:8000]   File "<frozen importlib._bootstrap>", line 1353, in _find_and_load
+[API:8000]   File "<frozen importlib._bootstrap>", line 1249, in _find_and_load_unlocked
+[API:8000]   File "<frozen importlib._bootstrap>", line 857, in _load_unlocked
+[API:8000]   File "<frozen importlib._bootstrap_external>", line 751, in exec_module
+[API:8000]   File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+[API:8000]   File "C:\Projects\verblume-v2\backend\main.py", line 12, in <module>
+[API:8000]     from backend.database import engine, Base
+[API:8000] ModuleNotFoundError: No module named 'backend'
+🚀 Запуск Verblume v2 (FastAPI + React/Vite)...
+[API:8000] INFO:     Will watch for changes in these directories: ['C:\\Projects\\verblume-v2\\backend']
+[API:8000] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[API:8000] INFO:     Started reloader process [5856] using WatchFiles
+[WEB:5173] > frontend@0.0.0 dev
+[WEB:5173] > vite --host 0.0.0.0 --port 5173
+[WEB:5173] [31merror when starting dev server:
+[WEB:5173]   Plugin: [35mvite:command-lock[31m
+[WEB:5173]   Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 14296).
+[WEB:5173]   Pass --bypass-lock to bypass this check.
+[WEB:5173]       at scanCommandLocks (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:741:9)
+[WEB:5173]       at async Object.publish (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:808:4)
+[WEB:5173]       at async BasicMinimalPluginContext.configureServer (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:852:3)
+[WEB:5173]       at async applyMiddlewares (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:26114:84)
+[WEB:5173]       at async _createServer (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:26026:3)
+[WEB:5173]       at async CAC.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/cli.js:965:18) {
+[WEB:5173]     plugin: 'vite:command-lock',
+[WEB:5173]     hook: 'configureServer'
+[WEB:5173]   }[39m
+[API:8000] Process SpawnProcess-1:
+[API:8000] Traceback (most recent call last):
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+[API:8000]     self.run()
+[API:8000]     ~~~~~~~~^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+[API:8000]     self._target(*self._args, **self._kwargs)
+[API:8000]     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+[API:8000]     target(sockets=sockets)
+[API:8000]     ~~~~~~^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 65, in run
+[API:8000]     return asyncio.run(self.serve(sockets=sockets))
+[API:8000]            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 205, in run
+[API:8000]     return runner.run(main)
+[API:8000]            ~~~~~~~~~~^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 128, in run
+[API:8000]     return self._loop.run_until_complete(task)
+[API:8000]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\base_events.py", line 724, in run_until_complete
+[API:8000]     return future.result()
+[API:8000]            ~~~~~~~~~~~~~^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 69, in serve
+[API:8000]     await self._serve(sockets)
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 76, in _serve
+[API:8000]     config.load()
+[API:8000]     ~~~~~~~~~~~^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\config.py", line 434, in load
+[API:8000]     self.loaded_app = import_from_string(self.app)
+[API:8000]                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\importer.py", line 22, in import_from_string
+[API:8000]     raise exc from None
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\importer.py", line 19, in import_from_string
+[API:8000]     module = importlib.import_module(module_str)
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\importlib\__init__.py", line 88, in import_module
+[API:8000]     return _bootstrap._gcd_import(name[level:], package, level)
+[API:8000]            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "<frozen importlib._bootstrap>", line 1389, in _gcd_import
+[API:8000]   File "<frozen importlib._bootstrap>", line 1353, in _find_and_load
+[API:8000]   File "<frozen importlib._bootstrap>", line 1249, in _find_and_load_unlocked
+[API:8000]   File "<frozen importlib._bootstrap>", line 857, in _load_unlocked
+[API:8000]   File "<frozen importlib._bootstrap_external>", line 751, in exec_module
+[API:8000]   File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+[API:8000]   File "C:\Projects\verblume-v2\backend\main.py", line 12, in <module>
+[API:8000]     from backend.database import engine, Base
+[API:8000] ModuleNotFoundError: No module named 'backend'
+⏹ Процесс завершился с кодом 1
+🛑 Verblume v2 остановлен.
+🚀 Запуск Verblume v2 (FastAPI + React/Vite)...
+[API:8000] INFO:     Will watch for changes in these directories: ['C:\\Projects\\verblume-v2\\backend']
+[API:8000] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[API:8000] INFO:     Started reloader process [11696] using WatchFiles
+[WEB:5173] > frontend@0.0.0 dev
+[WEB:5173] > vite --host 0.0.0.0 --port 5173
+[WEB:5173]   [32m[1mVITE[22m v8.4.2[39m  [2mready in [0m[1m246[22m[2m[0m ms[22m
+[WEB:5173]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[WEB:5173]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.56.1:[1m5173[22m/[39m  [2mEthernet 2[22m
+[WEB:5173]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.0.15:[1m5173[22m/[39m  [2mLAN[22m
+[WEB:5173] [2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[API:8000] Process SpawnProcess-1:
+[API:8000] Traceback (most recent call last):
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+[API:8000]     self.run()
+[API:8000]     ~~~~~~~~^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+[API:8000]     self._target(*self._args, **self._kwargs)
+[API:8000]     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+[API:8000]     target(sockets=sockets)
+[API:8000]     ~~~~~~^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 65, in run
+[API:8000]     return asyncio.run(self.serve(sockets=sockets))
+[API:8000]            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 205, in run
+[API:8000]     return runner.run(main)
+[API:8000]            ~~~~~~~~~~^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 128, in run
+[API:8000]     return self._loop.run_until_complete(task)
+[API:8000]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\base_events.py", line 724, in run_until_complete
+[API:8000]     return future.result()
+[API:8000]            ~~~~~~~~~~~~~^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 69, in serve
+[API:8000]     await self._serve(sockets)
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 76, in _serve
+[API:8000]     config.load()
+[API:8000]     ~~~~~~~~~~~^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\config.py", line 434, in load
+[API:8000]     self.loaded_app = import_from_string(self.app)
+[API:8000]                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\importer.py", line 22, in import_from_string
+[API:8000]     raise exc from None
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\importer.py", line 19, in import_from_string
+[API:8000]     module = importlib.import_module(module_str)
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\importlib\__init__.py", line 88, in import_module
+[API:8000]     return _bootstrap._gcd_import(name[level:], package, level)
+[API:8000]            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "<frozen importlib._bootstrap>", line 1389, in _gcd_import
+[API:8000]   File "<frozen importlib._bootstrap>", line 1353, in _find_and_load
+[API:8000]   File "<frozen importlib._bootstrap>", line 1249, in _find_and_load_unlocked
+[API:8000]   File "<frozen importlib._bootstrap>", line 857, in _load_unlocked
+[API:8000]   File "<frozen importlib._bootstrap_external>", line 751, in exec_module
+[API:8000]   File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+[API:8000]   File "C:\Projects\verblume-v2\backend\main.py", line 12, in <module>
+[API:8000]     from backend.database import engine, Base
+[API:8000] ModuleNotFoundError: No module named 'backend'
+[WEB:5173] [2m13:04:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mindex.html[22m
+[API:8000] WARNING:  WatchFiles detected changes in 'reading_features.py', 'main.py'. Reloading...
+[WEB:5173] [2m13:04:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.jsx[22m
+[WEB:5173] [2m13:04:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/BookStreamCarousel.jsx[22m
+[WEB:5173] [2m13:04:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.jsx[22m
+[WEB:5173] [2m13:04:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/ReadingHub.jsx[22m
+[WEB:5173] [2m13:04:13[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/books[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:04:13[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:04:13[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/books[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:04:13[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[API:8000] Process SpawnProcess-2:
+[API:8000] Traceback (most recent call last):
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+[API:8000]     self.run()
+[API:8000]     ~~~~~~~~^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+[API:8000]     self._target(*self._args, **self._kwargs)
+[API:8000]     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+[API:8000]     target(sockets=sockets)
+[API:8000]     ~~~~~~^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 65, in run
+[API:8000]     return asyncio.run(self.serve(sockets=sockets))
+[API:8000]            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 205, in run
+[API:8000]     return runner.run(main)
+[API:8000]            ~~~~~~~~~~^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 128, in run
+[API:8000]     return self._loop.run_until_complete(task)
+[API:8000]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\base_events.py", line 724, in run_until_complete
+[API:8000]     return future.result()
+[API:8000]            ~~~~~~~~~~~~~^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 69, in serve
+[API:8000]     await self._serve(sockets)
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\server.py", line 76, in _serve
+[API:8000]     config.load()
+[API:8000]     ~~~~~~~~~~~^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\config.py", line 434, in load
+[API:8000]     self.loaded_app = import_from_string(self.app)
+[API:8000]                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\importer.py", line 22, in import_from_string
+[API:8000]     raise exc from None
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\uvicorn\importer.py", line 19, in import_from_string
+[API:8000]     module = importlib.import_module(module_str)
+[API:8000]   File "C:\Users\User\AppData\Local\Python\pythoncore-3.15-64\Lib\importlib\__init__.py", line 88, in import_module
+[API:8000]     return _bootstrap._gcd_import(name[level:], package, level)
+[API:8000]            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[API:8000]   File "<frozen importlib._bootstrap>", line 1389, in _gcd_import
+[API:8000]   File "<frozen importlib._bootstrap>", line 1353, in _find_and_load
+[API:8000]   File "<frozen importlib._bootstrap>", line 1249, in _find_and_load_unlocked
+[API:8000]   File "<frozen importlib._bootstrap>", line 857, in _load_unlocked
+[API:8000]   File "<frozen importlib._bootstrap_external>", line 751, in exec_module
+[API:8000]   File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+[API:8000]   File "C:\Projects\verblume-v2\backend\main.py", line 11, in <module>
+[API:8000]     from community_routes import router as community_router
+[API:8000]   File "C:\Projects\verblume-v2\backend\community_routes.py", line 8, in <module>
+[API:8000]     from database import get_db
+[API:8000]   File "C:\Projects\verblume-v2\backend\database.py", line 7, in <module>
+[API:8000]     engine = create_async_engine(DATABASE_URL, echo=False)
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+[API:8000]     sync_engine = _create_engine(url, **kw)
+[API:8000]   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+[API:8000]     return target(fn, url, **kwargs)
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+[API:8000]     return fn(*args, **kwargs)  # type: ignore[no-any-return]
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+[API:8000]     dbapi = dbapi_meth(**dbapi_args)
+[API:8000]   File "C:\Projects\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 351, in import_dbapi
+[API:8000]     __import__("aiosqlite"), __import__("sqlite3")
+[API:8000]     ~~~~~~~~~~^^^^^^^^^^^^^
+[API:8000] ModuleNotFoundError: No module named 'aiosqlite'
+[WEB:5173] [2m13:04:17[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:04:17[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/books[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:04:17[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:04:17[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/books[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:04:20[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:04:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/chat/live-stream/history[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m13:09:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/SettingsGeneralPane.tsx[22m
+[WEB:5173] [2m13:09:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/SettingsGeneralPane.tsx[22m
+[WEB:5173] [2m13:10:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/SettingsGeneralPane.tsx[22m
+[WEB:5173] [2m13:10:02[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[WEB:5173] [PARSE_ERROR] Unexpected token
+[WEB:5173]      ╭─[ src/components/SettingsGeneralPane.tsx:107:9 ]
+[WEB:5173]      │
+[WEB:5173]  107 │       )}
+[WEB:5173]      │         ─┬
+[WEB:5173]      │          ╰──
+[WEB:5173] ─────╯
+[WEB:5173] [39m
+[WEB:5173]   Plugin: [35mvite:oxc[39m
+[WEB:5173]   File: [36mC:/Projects/verblume-v2/frontend/src/components/SettingsGeneralPane.tsx[39m
+[WEB:5173]       at transformWithOxc (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+[WEB:5173]       at TransformPluginContext.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+[WEB:5173]       at TransformPluginContext.<anonymous> (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+[WEB:5173]       at EnvironmentPluginContainer.transform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+[WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+[WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+[WEB:5173] [2m13:10:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/SettingsGeneralPane.tsx[22m

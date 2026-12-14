@@ -88,7 +88,6 @@ verblume-v2/
 │   ├── main.py
 │   ├── media_ai_routes.py
 │   ├── models.py
-│   ├── reading_features.py
 │   ├── requirements.txt
 │   ├── seed.py
 │   ├── services.py
@@ -7573,7 +7572,6 @@ verblume-v2/
 │   │   │   ├── BloomTourOverlay.tsx
 │   │   │   ├── BookComments.tsx
 │   │   │   ├── BookShowcaseGrid.tsx
-│   │   │   ├── BookStreamCarousel.jsx
 │   │   │   ├── ClubChat.tsx
 │   │   │   ├── FeedBookShelves.tsx
 │   │   │   ├── FeedPostCard.tsx
@@ -7586,7 +7584,6 @@ verblume-v2/
 │   │   │   ├── ProfileBadges.tsx
 │   │   │   ├── ProfileView.tsx
 │   │   │   ├── ReaderTocBar.tsx
-│   │   │   ├── ReadingHub.jsx
 │   │   │   ├── RightDrawerSidebar.tsx
 │   │   │   ├── SettingsGeneralPane.tsx
 │   │   │   ├── SettingsProfileTab.tsx
@@ -7600,10 +7597,8 @@ verblume-v2/
 │   │   │   ├── bloomTours.ts
 │   │   │   └── genresCatalog.ts
 │   │   ├── App.css
-│   │   ├── App.jsx
 │   │   ├── App.tsx
 │   │   ├── index.css
-│   │   ├── main.jsx
 │   │   ├── main.tsx
 │   │   ├── themeEngine.ts
 │   │   ├── types.ts
