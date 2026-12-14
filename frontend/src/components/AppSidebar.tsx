@@ -37,11 +37,8 @@ export const AppSidebar: React.FC<Props> = ({ tab, user, onSelectTab, onOpenProf
           </span>
           <span className="font-extrabold text-base tracking-tight">Verblume</span>
         </button>
-        <button type="button" onClick={() => (user ? onOpenProfile(user.username) : onOpenAuth())} className="flex items-center gap-2 px-2.5 py-1 rounded-full border" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' }}>
-          <div className="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs overflow-hidden" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
-            {avatarPhoto ? <img src={avatarPhoto} alt={uname} className="w-full h-full object-cover" /> : uname[0]?.toUpperCase()}
-          </div>
-          <span className="text-xs font-bold">{user ? uname : 'Войти'}</span>
+        <button type="button" onClick={() => (user ? onOpenProfile(user.username) : onOpenAuth())} title={user ? uname : 'Войти'} className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs overflow-hidden shrink-0 shadow transition-transform active:scale-95" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
+          {avatarPhoto ? <img src={avatarPhoto} alt={uname} className="w-full h-full object-cover" /> : uname[0]?.toUpperCase()}
         </button>
       </header>
 
@@ -77,18 +74,9 @@ export const AppSidebar: React.FC<Props> = ({ tab, user, onSelectTab, onOpenProf
             </button>
           </div>
 
-          <div className={'rounded-2xl border p-2 flex flex-col items-center gap-1 transition-colors duration-200 ' + (expanded ? 'p-3' : 'border-transparent bg-transparent')} style={expanded ? { backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-color)' } : {}}>
-            <button type="button" onClick={() => (user ? onOpenProfile(user.username) : onOpenAuth())} className="flex flex-col items-center gap-1 w-full">
-              <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm overflow-hidden shrink-0 shadow" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
-                {avatarPhoto ? <img src={avatarPhoto} alt={uname} className="w-full h-full object-cover" /> : uname[0]?.toUpperCase()}
-              </div>
-              <div className={'flex flex-col items-center min-w-0 transition-opacity duration-200 ' + (expanded ? 'opacity-100' : 'opacity-0')}>
-                <span className="text-[11px] opacity-70 truncate">📚 Читатель, 📝 Блогер</span>
-                <span className="text-xs font-bold truncate">{user ? uname : 'Войти'}</span>
-              </div>
-            </button>
-            <button type="button" onClick={() => { if (user) { localStorage.removeItem('vb_user'); window.location.reload(); } else onOpenAuth(); }} className={'w-full py-1 rounded-lg border text-[11px] font-semibold mt-1 transition-opacity duration-200 ' + (expanded ? 'opacity-100' : 'hidden')} style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
-              {user ? 'Выйти' : 'Войти в аккаунт'}
+          <div className="px-1 py-0.5 flex items-center">
+            <button type="button" onClick={() => (user ? onOpenProfile(user.username) : onOpenAuth())} title={user ? uname : 'Войти'} className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm overflow-hidden shrink-0 shadow transition-transform hover:scale-105" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
+              {avatarPhoto ? <img src={avatarPhoto} alt={uname} className="w-full h-full object-cover" /> : uname[0]?.toUpperCase()}
             </button>
           </div>
 

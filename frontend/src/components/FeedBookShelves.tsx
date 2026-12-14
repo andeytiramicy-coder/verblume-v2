@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Heart } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Book } from '../types';
 
 interface Props {
@@ -10,32 +10,75 @@ interface Props {
 
 const GENRE_FILTERS = ['Все жанры', 'ЛитРПГ и Фантастика', 'Постапокалипсис', 'Фэнтези', 'Молодёжная проза (YA)', 'Триллер и Хоррор'];
 
-export const FeedBookShelves: React.FC<Props> = ({ books, searchQuery, onOpenBook }) => {
-  const [genre, setGenre] = useState('Все жанры');
-  const q = searchQuery.trim().toLowerCase();
+const BookCarouselRow: React.FC<{
+  title: string;
+  subtitle: string;
+  list: Book[];
+  mode: 'top' | 'new' | 'upd';
+  onOpenBook: (book: Book) => void;
+}> = ({ title, subtitle, list, mode, onOpenBook }) => {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState(0);
 
-  const filtered = books.filter((b) => {
-    const matchG = genre === 'Все жанры' || (b.genre || '').toLowerCase().includes(genre.toLowerCase().split(' ')[0]);
-    const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
-    return matchG && matchQ;
-  });
+  const handleScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setPos(max > 0 ? Math.round((el.scrollLeft / max) * 100) : 0);
+  };
 
-  const topBooks = [...filtered].sort((a, b) => (b.likes_count || 0) - (a.likes_count || 0)).slice(0, 6);
-  const newBooks = [...filtered].sort((a, b) => b.id - a.id).slice(0, 6);
-  const updatedBooks = filtered.slice(0, 6);
+  const handleSlider = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = Number(e.target.value);
+    setPos(val);
+    const el = trackRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    el.scrollLeft = (val / 100) * max;
+  };
 
-  const renderShelf = (title: string, subtitle: string, list: Book[], mode: 'top' | 'new' | 'upd') => (
-    <section className="space-y-2.5">
-      <div className="flex items-end justify-between">
+  const step = (dir: number) => {
+    trackRef.current?.scrollBy({ left: dir * 360, behavior: 'smooth' });
+  };
+
+  return (
+    <section className="space-y-2.5 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="font-bold text-base leading-tight">{title}</h3>
           <p className="text-[11px] opacity-60">{subtitle}</p>
         </div>
-        <span className="text-[11px] opacity-55">{list.length} кн.</span>
+
+        <div className="flex items-center gap-2 flex-1 max-w-xs ml-auto">
+          <button type="button" onClick={() => step(-1)} className="p-1 rounded-lg border shrink-0 hover:opacity-80" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={pos}
+            onChange={handleSlider}
+            aria-label={'Бегунок: ' + title}
+            className="flex-1 h-1.5 rounded-lg cursor-grab accent-amber-500"
+          />
+          <button type="button" onClick={() => step(1)} className="p-1 rounded-lg border shrink-0 hover:opacity-80" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        className="flex flex-nowrap gap-3 overflow-x-auto pb-2 snap-x"
+      >
         {list.map((b, idx) => (
-          <div key={mode + '_' + b.id} onClick={() => onOpenBook(b)} className="rounded-xl border overflow-hidden cursor-pointer hover:-translate-y-1 transition flex flex-col justify-between" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
+          <div
+            key={mode + '_' + b.id}
+            onClick={() => onOpenBook(b)}
+            className="w-[168px] min-w-[168px] max-w-[168px] shrink-0 snap-start rounded-xl border overflow-hidden cursor-pointer hover:-translate-y-1 transition flex flex-col justify-between"
+            style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+          >
             <div style={{ background: 'linear-gradient(155deg, ' + (b.color || '#d97706') + ' 0%, #0f172a 92%)' }} className="h-36 p-2.5 flex flex-col justify-between text-white relative">
               {b.cover_url && <img src={b.cover_url} alt={b.title} className="absolute inset-0 w-full h-full object-cover opacity-80" />}
               <div className="relative z-10 flex items-center justify-between gap-1">
@@ -58,9 +101,24 @@ export const FeedBookShelves: React.FC<Props> = ({ books, searchQuery, onOpenBoo
       </div>
     </section>
   );
+};
+
+export const FeedBookShelves: React.FC<Props> = ({ books, searchQuery, onOpenBook }) => {
+  const [genre, setGenre] = useState('Все жанры');
+  const q = searchQuery.trim().toLowerCase();
+
+  const filtered = books.filter((b) => {
+    const matchG = genre === 'Все жанры' || (b.genre || '').toLowerCase().includes(genre.toLowerCase().split(' ')[0]);
+    const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+    return matchG && matchQ;
+  });
+
+  const topBooks = [...filtered].sort((a, b) => (b.likes_count || 0) - (a.likes_count || 0)).slice(0, 12);
+  const newBooks = [...filtered].sort((a, b) => b.id - a.id).slice(0, 12);
+  const updatedBooks = filtered.slice(0, 12);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-w-0">
       <div className="flex gap-2 flex-wrap">
         {GENRE_FILTERS.map((g) => (
           <button key={g} type="button" onClick={() => setGenre(g)} className="px-3.5 py-1.5 rounded-full border text-xs font-bold transition" style={genre === g ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' } : { backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
@@ -68,9 +126,9 @@ export const FeedBookShelves: React.FC<Props> = ({ books, searchQuery, onOpenBoo
           </button>
         ))}
       </div>
-      {renderShelf('Топ книг', 'Самые популярные среди читателей', topBooks, 'top')}
-      {renderShelf('Новинки', 'Свежие истории на платформе', newBooks, 'new')}
-      {renderShelf('Недавно обновлённые', 'Новые главы и продолжения', updatedBooks, 'upd')}
+      <BookCarouselRow title="Топ книг" subtitle="Самые популярные среди читателей" list={topBooks} mode="top" onOpenBook={onOpenBook} />
+      <BookCarouselRow title="Новинки" subtitle="Свежие истории на платформе" list={newBooks} mode="new" onOpenBook={onOpenBook} />
+      <BookCarouselRow title="Недавно обновлённые" subtitle="Новые главы и продолжения" list={updatedBooks} mode="upd" onOpenBook={onOpenBook} />
     </div>
   );
 };
