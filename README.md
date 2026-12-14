@@ -7595,7 +7595,8 @@ verblume-v2/
 │   │   │   └── ThemeSettingsModal.tsx
 │   │   ├── data/
 │   │   │   ├── bloomTours.ts
-│   │   │   └── genresCatalog.ts
+│   │   │   ├── genresCatalog.ts
+│   │   │   └── genresTree.ts
 │   │   ├── App.css
 │   │   ├── App.tsx
 │   │   ├── index.css
