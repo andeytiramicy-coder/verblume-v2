@@ -7599,6 +7599,7 @@ verblume-v2/
 │   │   │   ├── bloomTours.ts
 │   │   │   └── genresCatalog.ts
 │   │   ├── App.css
+│   │   ├── App.jsx
 │   │   ├── App.tsx
 │   │   ├── index.css
 │   │   ├── main.tsx
