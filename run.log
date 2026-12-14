@@ -2739,3 +2739,60 @@
 [WEB:5173]       at async loadAndTransform (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
 [WEB:5173]       at async viteTransformMiddleware (file:///C:/Projects/verblume-v2/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
 [WEB:5173] [2m13:10:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/SettingsGeneralPane.tsx[22m
+[WEB:5173] [2m14:38:02[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:38:02[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/books[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:38:02[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:38:02[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/books[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:38:36[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:38:36[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:38:36[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:38:36[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:39:09[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:39:09[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/posts[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:39:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:39:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:39:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:39:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/series[39m
+[WEB:5173] AggregateError [ECONNREFUSED]:
+[WEB:5173]     at internalConnectMultiple (node:net:1492:18)
+[WEB:5173]     at afterConnectMultiple (node:net:2162:7)
+[WEB:5173] [2m14:40:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/AppSidebar.tsx, /src/index.css[22m
