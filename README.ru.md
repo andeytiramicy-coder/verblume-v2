@@ -3,7 +3,8 @@
 [![Python](https://shields.io)](https://python.org)
 [![React](https://shields.io)](https://react.dev)
 [![Docker](https://shields.io)](https://docker.com)
-[![PWA](https://shields.io)](#)
+[![PWA](https://shields.io)](https://github.com)
+[![License](https://shields.io)](LICENSE)
 
 [🇬🇧 English version (README.md)](README.md)
 
@@ -43,8 +44,8 @@
 
 ### Вариант 1: Запуск через Docker Compose (рекомендуется)
 1. Клонируйте репозиторий:
-   git clone https://github.com<your-username>/verblume-v2.git
-   cd verblume-v2
+   git clone https://github.com
+   cd Verblume
 2. Запустите контейнеры:
    docker-compose up --build -d
 3. Откройте приложение в браузере по адресу `http://localhost:3000` (документация API: `http://localhost:8000/docs`).
@@ -72,4 +73,4 @@
 
 ## 📄 Лицензия
 
-Распространяется под лицензией **MIT License**.
+Распространяется под лицензией **MIT License**. Подробнее см. в файле [LICENSE](LICENSE).
