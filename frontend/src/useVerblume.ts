@@ -26,6 +26,7 @@ export function useVerblume(tab: string, roomId: string, setTab: (t: any) => voi
   const [chatInput, setChatInput] = useState('');
   const [liveReactions, setLiveReactions] = useState<{ id: number; emoji: string }[]>([]);
   const wsRef = useRef<WebSocket | null>(null);
+  const likingIdsRef = useRef<Set<number>>(new Set());
 
   const loadBooks = async () => {
     try {
@@ -58,31 +59,63 @@ export function useVerblume(tab: string, roomId: string, setTab: (t: any) => voi
     return () => ws.close();
   }, [tab, roomId]);
 
+  const fetchBookComments = async (bookId: number) => {
+    try {
+      const res = await axios.get(`/api/books/${bookId}/comments`);
+      setComments(Array.isArray(res.data) ? res.data : []);
+    } catch {
+      setComments([]);
+    }
+  };
+
   const openReader = async (book: Book) => {
     setActiveBook(book);
-    try {
-      const res = await axios.get(`/api/books/${book.id}/chapters`);
-      setChapters(Array.isArray(res.data) ? res.data : []);
-    } catch { setChapters([]); }
     setCurChapter(0);
+    await Promise.all([
+      axios.get(`/api/books/${book.id}/chapters`)
+        .then((res) => setChapters(Array.isArray(res.data) ? res.data : []))
+        .catch(() => setChapters([])),
+      fetchBookComments(book.id),
+    ]);
   };
 
   const likeBook = async (bookId: number) => {
+    if (likingIdsRef.current.has(bookId)) return;
+    likingIdsRef.current.add(bookId);
+    setBooks((p) => p.map((b) => (b.id === bookId ? { ...b, likes_count: (b.likes_count || 0) + 1 } : b)));
+    setActiveBook((prev) => (prev && prev.id === bookId ? { ...prev, likes_count: (prev.likes_count || 0) + 1 } : prev));
     try {
       const res = await axios.post(`/api/books/${bookId}/like`);
-      setBooks((p) => p.map((b) => (b.id === bookId ? { ...b, likes_count: res.data.likes_count } : b)));
-    } catch { setBooks((p) => p.map((b) => (b.id === bookId ? { ...b, likes_count: (b.likes_count || 0) + 1 } : b))); }
+      if (typeof res.data?.likes_count === 'number') {
+        setBooks((p) => p.map((b) => (b.id === bookId ? { ...b, likes_count: res.data.likes_count } : b)));
+        setActiveBook((prev) => (prev && prev.id === bookId ? { ...prev, likes_count: res.data.likes_count } : prev));
+      }
+    } catch {} finally {
+      setTimeout(() => likingIdsRef.current.delete(bookId), 400);
+    }
   };
 
   const addComment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeBook || !newComment.trim()) return;
-    await axios.post(`/api/books/${activeBook.id}/comments`, { user_name: user?.username || 'Гость', text: newComment.trim() }).catch(() => {});
+    const text = newComment.trim();
+    const authorName = user?.username || 'Гость';
+    const tempId = Date.now();
     setNewComment('');
+    setComments((prev) => [{ id: tempId, user_name: authorName, text, created_at: 'только что', reactions: [] }, ...prev]);
+    try {
+      await axios.post(`/api/books/${activeBook.id}/comments`, { user_name: authorName, text });
+      await fetchBookComments(activeBook.id);
+    } catch {}
   };
 
   const reactComment = async (commentId: number, emoji: string) => {
-    await axios.post(`/api/comments/${commentId}/react`, { emoji }).catch(() => {});
+    if (!activeBook) return;
+    const authorName = user?.username || 'Гость';
+    try {
+      await axios.post(`/api/comments/${commentId}/react`, { user_name: authorName, emoji });
+      await fetchBookComments(activeBook.id);
+    } catch {}
   };
 
   const sendChat = (e: React.FormEvent) => {
