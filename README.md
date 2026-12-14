@@ -7587,6 +7587,7 @@ verblume-v2/
 │   │   │   ├── RightDrawerSidebar.tsx
 │   │   │   ├── SettingsGeneralPane.tsx
 │   │   │   ├── SettingsProfileTab.tsx
+│   │   │   ├── SettingsSecurityTab.tsx
 │   │   │   ├── SettingsView.tsx
 │   │   │   ├── ShortsLive.tsx
 │   │   │   ├── ShowcaseReader.tsx
