@@ -7603,6 +7603,7 @@ verblume-v2/
 │   │   ├── App.jsx
 │   │   ├── App.tsx
 │   │   ├── index.css
+│   │   ├── main.jsx
 │   │   ├── main.tsx
 │   │   ├── themeEngine.ts
 │   │   ├── types.ts
