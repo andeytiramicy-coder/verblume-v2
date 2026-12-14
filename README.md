@@ -7602,6 +7602,7 @@ verblume-v2/
 │   │   ├── App.tsx
 │   │   ├── index.css
 │   │   ├── main.tsx
+│   │   ├── offlineSync.ts
 │   │   ├── themeEngine.ts
 │   │   ├── types.ts
 │   │   └── useVerblume.ts
