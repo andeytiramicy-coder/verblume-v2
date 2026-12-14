@@ -7573,6 +7573,7 @@ verblume-v2/
 │   │   │   ├── BloomTourOverlay.tsx
 │   │   │   ├── BookComments.tsx
 │   │   │   ├── BookShowcaseGrid.tsx
+│   │   │   ├── BookStreamCarousel.jsx
 │   │   │   ├── ClubChat.tsx
 │   │   │   ├── FeedBookShelves.tsx
 │   │   │   ├── FeedPostCard.tsx
