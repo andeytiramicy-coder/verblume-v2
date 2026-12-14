@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { THEME_PRESETS, type ThemePresetId } from '../themeEngine';
 import { SettingsProfileTab } from './SettingsProfileTab';
 import { SettingsGeneralPane, type AppPrefs } from './SettingsGeneralPane';
+import { SettingsSecurityTab } from './SettingsSecurityTab';
 
 interface Props {
   user: { username: string; email?: string; role: string } | null;
@@ -65,7 +66,8 @@ export const SettingsView: React.FC<Props> = ({
         </div>
       )}
 
-      {(subTab === 'security' || subTab === 'bloom') && <SettingsGeneralPane onPrefsChange={onPrefsChange} />}
+      {subTab === 'security' && <SettingsSecurityTab username={user?.username || 'Admin'} />}
+      {subTab === 'bloom' && <SettingsGeneralPane onPrefsChange={onPrefsChange} />}
 
       {subTab === 'admin' && (
         <div className="rounded-2xl border p-5 space-y-3" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
