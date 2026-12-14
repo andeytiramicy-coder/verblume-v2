@@ -22,6 +22,8 @@ export interface AppPrefs {
   hideSpoilers: boolean;
   aiPersona: 'concise' | 'detailed' | 'humorous' | 'critic';
   showBloom: boolean;
+  bloomNotifications: boolean;
+  bloomCaptions: boolean;
   autoPlayShorts: boolean;
   offlineCacheBooks: boolean;
 }
@@ -47,6 +49,8 @@ const DEFAULT_PREFS: AppPrefs = {
   hideSpoilers: true,
   aiPersona: 'detailed',
   showBloom: true,
+  bloomNotifications: true,
+  bloomCaptions: true,
   autoPlayShorts: true,
   offlineCacheBooks: true,
 };
@@ -61,6 +65,7 @@ export const SettingsGeneralPane: React.FC<{ onPrefsChange?: (p: AppPrefs) => vo
     const next = { ...prefs, ...patch };
     setPrefs(next);
     localStorage.setItem('vb_prefs', JSON.stringify(next));
+    window.dispatchEvent(new Event('vb_prefs_updated'));
     document.documentElement.style.setProperty('--reader-font', next.fontFamily === 'mono' ? 'monospace' : next.fontFamily === 'sans' ? 'Inter, sans-serif' : 'Lora, Georgia, serif');
     onPrefsChange?.(next);
     setSavedToast(true);
@@ -79,7 +84,9 @@ export const SettingsGeneralPane: React.FC<{ onPrefsChange?: (p: AppPrefs) => vo
     ['showReadingProgress', 'Показывать прогресс чтения в профиле', 'Друзья увидят процент прочитанного и ваши ачивки'],
     ['hideSpoilers', 'Скрывать спойлеры по умолчанию', 'Прятать сюжетные повороты под спойлер-плашку'],
     ['autoPlayShorts', 'Автозапуск видео в Шортсах', 'Отключите для экономии трафика'],
-    ['showBloom', 'Показывать помощника Блума', 'Интерактивный котик и ИИ-гид в углу экрана'],
+    ['showBloom', 'Показывать помощника Блума', 'Полностью включить или убрать котика Блума с экрана'],
+    ['bloomNotifications', 'Всплывающие уведомления Блума', 'Показывать подсказки и приглашения на экскурсию от Блума'],
+    ['bloomCaptions', 'Текстовые подписи рядом с Блумом', 'Показывать облачка и подписи над иконкой питомца'],
     ['offlineCacheBooks', 'Автокэширование книг для офлайна', 'Сохранять открытые главы в PWA для чтения без сети'],
   ];
 

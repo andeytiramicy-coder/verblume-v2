@@ -10,6 +10,30 @@ interface BloomState { fish: number; xp: number; hunger: number; mood: number; h
 interface Props { currentTab?: string; books?: any[]; onNavigate?: (tab: string) => void; onOpenBook?: (book: any) => void; }
 
 export const BloomMascot: React.FC<Props> = ({ currentTab = 'feed', books = [], onOpenBook }) => {
+  const [bloomPrefs, setBloomPrefs] = useState(() => {
+    try {
+      const p = JSON.parse(localStorage.getItem('vb_prefs') || 'null') || {};
+      return { showBloom: p.showBloom !== false, bloomNotifications: p.bloomNotifications !== false, bloomCaptions: p.bloomCaptions !== false };
+    } catch {
+      return { showBloom: true, bloomNotifications: true, bloomCaptions: true };
+    }
+  });
+
+  useEffect(() => {
+    const syncPrefs = () => {
+      try {
+        const p = JSON.parse(localStorage.getItem('vb_prefs') || 'null') || {};
+        setBloomPrefs({ showBloom: p.showBloom !== false, bloomNotifications: p.bloomNotifications !== false, bloomCaptions: p.bloomCaptions !== false });
+      } catch {}
+    };
+    window.addEventListener('vb_prefs_updated', syncPrefs);
+    window.addEventListener('storage', syncPrefs);
+    return () => {
+      window.removeEventListener('vb_prefs_updated', syncPrefs);
+      window.removeEventListener('storage', syncPrefs);
+    };
+  }, []);
+
   const [open, setOpen] = useState(false);
   const [subTab, setSubTab] = useState<'chat' | 'care' | 'hats'>('chat');
   const [state, setState] = useState<BloomState>(() => {
@@ -69,16 +93,18 @@ export const BloomMascot: React.FC<Props> = ({ currentTab = 'feed', books = [], 
     } catch { setMsgs((p) => [...p, { from: 'bot', text: 'Мяу! Сейчас нет связи с ИИ, но я рядом!' }]); } finally { setLoading(false); }
   };
 
+  if (!bloomPrefs.showBloom) return null;
+
   const activeKey = currentTab === 'books' ? 'library' : currentTab;
   const activeTour = tourTab ? BLOOM_TOURS[tourTab] : null;
-  const promptTour = promptTab ? BLOOM_TOURS[promptTab] : null;
+  const promptTour = bloomPrefs.bloomNotifications && promptTab ? BLOOM_TOURS[promptTab] : null;
   const level = Math.floor((state.xp || 0) / 30) + 1;
 
   return (
     <>
       {laser && <div className="fixed w-3.5 h-3.5 rounded-full bg-red-500 shadow-[0_0_12px_#ef4444] pointer-events-none z-50" style={{ left: laserPos.x - 7, top: laserPos.y - 7 }} />}
       {activeTour && <BloomTourOverlay tabTitle={activeTour.tabTitle} steps={activeTour.steps} onClose={() => setTourTab(null)} />}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
+      <div className="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-40 flex flex-col items-end gap-2">
         {open && (
           <div className="w-80 rounded-2xl border-2 shadow-2xl overflow-hidden flex flex-col" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--accent)', color: 'var(--text-main)' }}>
             <div className="px-3.5 py-2.5 flex justify-between items-center border-b" style={{ backgroundColor: 'var(--bg-hover)', borderColor: 'var(--border-color)' }}>
