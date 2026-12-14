@@ -7594,6 +7594,7 @@ verblume-v2/
 │   │   │   ├── StudioEditorPane.tsx
 │   │   │   └── ThemeSettingsModal.tsx
 │   │   ├── data/
+│   │   │   ├── achievements100.ts
 │   │   │   ├── bloomTours.ts
 │   │   │   ├── genresCatalog.ts
 │   │   │   └── genresTree.ts
