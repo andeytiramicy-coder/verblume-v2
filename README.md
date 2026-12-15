@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/6f5c03f8-8de2-4716-8ae9-f3d62bd29e81
+
 # Verblume v2 — Literary Publishing Platform & Social Reader
 
 ![TypeScript](https://img.shields.io/badge/verblume-v2-active-2EA043)
