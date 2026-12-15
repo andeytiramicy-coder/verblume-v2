@@ -1,9 +1,9 @@
 # Verblume v2 — Literary Publishing Platform & Social Reader
 
-![TypeScript](https://shields.io)
-![Python Async API](https://shields.io)
-![Architecture](https://shields.io)
-![Status](https://shields.io)
+![TypeScript](https://img.shields.io/badge/verblume-v2-active-2EA043)
+![Python Async API](https://img.shields.io/badge/verblume-v2-active-2EA043)
+![Architecture](https://img.shields.io/badge/verblume-v2-active-2EA043)
+![Status](https://img.shields.io/badge/verblume-v2-active-2EA043)
 
 > **Modern full-stack literary publishing ecosystem and social reading platform.** Built with a strongly typed **TypeScript** frontend and an asynchronous **Python** REST/WebSocket backend, enabling authors to serialize manuscripts, readers to annotate chapters in real time, and communities to curate serialized fiction and poetry.
 
