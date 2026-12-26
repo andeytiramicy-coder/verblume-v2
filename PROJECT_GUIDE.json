@@ -1,0 +1,152 @@
+{
+  "backend/community_routes.py": {
+    "description": "Модуль community_routes.py",
+    "items": {
+      "SeriesReq": "",
+      "GroupReq": "",
+      "GroupSubReq": "",
+      "ChannelReq": "",
+      "BanReq": "",
+      "EmailCodeReq": "",
+      "StatusUpdateReq": "",
+      "PostCommentReq": "",
+      "list_series(db: AsyncSession=...)": "",
+      "create_series(req: SeriesReq, db: AsyncSession=...)": "",
+      "delete_series(series_id: int, db: AsyncSession=...)": "",
+      "list_groups(db: AsyncSession=...)": "",
+      "create_group(req: GroupReq, db: AsyncSession=...)": "",
+      "toggle_group_sub(group_id: int, req: GroupSubReq, db: AsyncSession=...)": "",
+      "get_book_channels(book_id: int, db: AsyncSession=...)": "",
+      "create_channel(req: ChannelReq, db: AsyncSession=...)": "",
+      "toggle_channel_lock(channel_id: int, db: AsyncSession=...)": "",
+      "toggle_book_ban(req: BanReq, db: AsyncSession=...)": "",
+      "list_notifications(user: str=..., db: AsyncSession=...)": "",
+      "read_notifications(req: GroupSubReq, db: AsyncSession=...)": "",
+      "send_verify_code(req: EmailCodeReq, db: AsyncSession=...)": "",
+      "update_statuses(req: StatusUpdateReq, db: AsyncSession=...)": "",
+      "get_post_comments(post_id: int, db: AsyncSession=...)": "",
+      "add_post_comment(post_id: int, req: PostCommentReq, db: AsyncSession=...)": ""
+    }
+  },
+  "backend/database.py": {
+    "description": "Модуль database.py",
+    "items": {
+      "_normalize_database_url(raw_url: str | None) -> str": "",
+      "Base": "",
+      "get_db()": ""
+    }
+  },
+  "backend/main.py": {
+    "description": "Модуль main.py",
+    "items": {
+      "lifespan(app: FastAPI)": "",
+      "RegisterReq": "",
+      "LoginReq": "",
+      "BookCreateReq": "",
+      "ChapterCreateReq": "",
+      "register(req: RegisterReq, db: AsyncSession=...)": "",
+      "login(req: LoginReq, db: AsyncSession=...)": "",
+      "list_books(db: AsyncSession=...)": "",
+      "create_book(req: BookCreateReq, db: AsyncSession=...)": "",
+      "get_chapters(book_id: int, db: AsyncSession=...)": "",
+      "add_chapter(book_id: int, req: ChapterCreateReq, db: AsyncSession=...)": "",
+      "import_book_file(file: UploadFile=...)": "",
+      "RoomManager": "",
+      "__init__(self)": "",
+      "connect(self, room_id: str, ws: WebSocket)": "",
+      "disconnect(self, room_id: str, ws: WebSocket)": "",
+      "broadcast(self, room_id: str, payload: dict)": "",
+      "chat_history(room_id: str, db: AsyncSession=...)": "",
+      "ws_chat(ws: WebSocket, room_id: str, db: AsyncSession=...)": ""
+    }
+  },
+  "backend/media_ai_routes.py": {
+    "description": "Модуль media_ai_routes.py",
+    "items": {
+      "AIReq": "",
+      "AssembleSceneReq": "",
+      "CoverGenReq": "",
+      "MascotChatReq": "",
+      "upload_book_media(cover: UploadFile | None=..., video: UploadFile | None=...)": "",
+      "ai_assist(req: AIReq)": "",
+      "_run_assemble(req: AssembleSceneReq, db: AsyncSession) -> dict": "",
+      "assemble_scene(req: AssembleSceneReq, db: AsyncSession=...)": "",
+      "generate_cover(req: CoverGenReq)": "",
+      "mascot_chat(req: MascotChatReq, db: AsyncSession=...)": ""
+    }
+  },
+  "backend/models.py": {
+    "description": "Модуль models.py",
+    "items": {
+      "User": "",
+      "Series": "",
+      "Book": "",
+      "Chapter": "",
+      "Channel": "",
+      "BookBan": "",
+      "Message": "",
+      "Group": "",
+      "GroupMember": "",
+      "Post": "",
+      "PostComment": "",
+      "BookComment": "",
+      "CommentReaction": "",
+      "UserLike": "",
+      "Subscription": "",
+      "Notification": "",
+      "EmailCode": ""
+    }
+  },
+  "backend/seed.py": {
+    "description": "Модуль seed.py",
+    "items": {
+      "run_seed(db: AsyncSession) -> None": ""
+    }
+  },
+  "backend/services.py": {
+    "description": "Модуль services.py",
+    "items": {
+      "hash_password(password: str) -> str": "",
+      "verify_password(plain: str, hashed: str) -> bool": "",
+      "create_access_token(data: dict) -> str": "",
+      "split_plain_to_chapters(text: str) -> list": "",
+      "parse_book_bytes(filename: str, raw_bytes: bytes) -> tuple": "",
+      "ask_gigachat(prompt: str, context: str=...) -> str": ""
+    }
+  },
+  "backend/smoke_test.py": {
+    "description": "Модуль smoke_test.py",
+    "items": {
+      "main() -> None": ""
+    }
+  },
+  "backend/social_routes.py": {
+    "description": "Модуль social_routes.py",
+    "items": {
+      "SubscribeReq": "",
+      "ProfileUpdateReq": "",
+      "PostCreateReq": "",
+      "CommentCreateReq": "",
+      "ReactionReq": "",
+      "list_posts(db: AsyncSession=...)": "",
+      "create_post(req: PostCreateReq, db: AsyncSession=...)": "",
+      "like_book(book_id: int, db: AsyncSession=...)": "",
+      "get_book_comments(book_id: int, db: AsyncSession=...)": "",
+      "add_book_comment(book_id: int, req: CommentCreateReq, db: AsyncSession=...)": "",
+      "react_comment(comment_id: int, req: ReactionReq, db: AsyncSession=...)": "",
+      "like_post(post_id: int, db: AsyncSession=...)": "",
+      "toggle_subscribe(req: SubscribeReq, db: AsyncSession=...)": "",
+      "get_profile(username: str, viewer: str=..., db: AsyncSession=...)": "",
+      "authors_ranking(db: AsyncSession=...)": "",
+      "social_health(db: AsyncSession=...)": "",
+      "update_profile(username: str, req: ProfileUpdateReq, db: AsyncSession=...)": ""
+    }
+  },
+  "main.py": {
+    "description": "Модуль main.py",
+    "items": {
+      "_stream_output(prefix: str, proc: subprocess.Popen) -> None": "",
+      "main() -> None": ""
+    }
+  }
+}
